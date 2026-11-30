@@ -232,6 +232,29 @@ public class FormsController : ControllerBase
 
     [HttpGet("call-to-actions")]
     public async Task<IActionResult> GetCallToActions() => Ok(await _ctaService.GetAllAsync());
+
+    [HttpGet("social-links")]
+    public async Task<IActionResult> GetSocialLinks()
+    {
+        var all = await _staticPageService.GetAllAsync();
+        var page = all.FirstOrDefault(p => p.Slug.Equals("social-links", StringComparison.OrdinalIgnoreCase));
+        if (page == null || string.IsNullOrWhiteSpace(page.BodyHtml))
+            return Ok(new { facebook = "", instagram = "", youtube = "" });
+
+        try
+        {
+            var data = global::System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(page.BodyHtml)
+                       ?? new Dictionary<string, string>();
+            data.TryGetValue("facebook", out var fb);
+            data.TryGetValue("instagram", out var ig);
+            data.TryGetValue("youtube", out var yt);
+            return Ok(new { facebook = fb ?? "", instagram = ig ?? "", youtube = yt ?? "" });
+        }
+        catch
+        {
+            return Ok(new { facebook = "", instagram = "", youtube = "" });
+        }
+    }
 }
 
 [ApiController]

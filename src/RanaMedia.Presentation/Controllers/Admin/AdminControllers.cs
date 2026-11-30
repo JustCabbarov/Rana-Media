@@ -246,3 +246,103 @@ public class AdminDashboardController : ControllerBase
         => Ok(await _dashboardService.GetStatsAsync(ct));
 }
 
+public class SocialLinksDto
+{
+    public string? Facebook { get; set; }
+    public string? Instagram { get; set; }
+    public string? Youtube { get; set; }
+}
+
+[Route("api/admin/social-links")]
+[ApiController]
+[Authorize(Roles = "Admin,Editor")]
+public class AdminSocialLinksController : ControllerBase
+{
+    private readonly RanaMedia.Domain.Repositories.System.IGenericRepository<RanaMedia.Domain.Entities.StaticPage> _pageRepo;
+    private readonly RanaMedia.Domain.Repositories.System.IUnitOfWork _unitOfWork;
+
+    public AdminSocialLinksController(
+        RanaMedia.Domain.Repositories.System.IGenericRepository<RanaMedia.Domain.Entities.StaticPage> pageRepo,
+        RanaMedia.Domain.Repositories.System.IUnitOfWork unitOfWork)
+    {
+        _pageRepo = pageRepo;
+        _unitOfWork = unitOfWork;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Get()
+    {
+        var all = await _pageRepo.GetAllAsync();
+        var page = all.FirstOrDefault(p => p.Slug.Equals("social-links", StringComparison.OrdinalIgnoreCase));
+        if (page == null || string.IsNullOrWhiteSpace(page.BodyHtml))
+            return Ok(new { facebook = "", instagram = "", youtube = "" });
+
+        try
+        {
+            var data = global::System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(page.BodyHtml)
+                       ?? new Dictionary<string, string>();
+            data.TryGetValue("facebook", out var fb);
+            data.TryGetValue("instagram", out var ig);
+            data.TryGetValue("youtube", out var yt);
+            return Ok(new { facebook = fb ?? "", instagram = ig ?? "", youtube = yt ?? "" });
+        }
+        catch
+        {
+            return Ok(new { facebook = "", instagram = "", youtube = "" });
+        }
+    }
+
+    [HttpPut]
+    public async Task<IActionResult> Save([FromBody] SocialLinksDto request, CancellationToken ct)
+    {
+        static string NormalizeUrl(string? raw)
+        {
+            var v = (raw ?? string.Empty).Trim();
+            if (string.IsNullOrWhiteSpace(v)) return string.Empty;
+            if (!v.StartsWith("http://", StringComparison.OrdinalIgnoreCase) &&
+                !v.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+            {
+                v = "https://" + v;
+            }
+            return v;
+        }
+
+        var payload = new Dictionary<string, string>
+        {
+            ["facebook"] = NormalizeUrl(request.Facebook),
+            ["instagram"] = NormalizeUrl(request.Instagram),
+            ["youtube"] = NormalizeUrl(request.Youtube)
+        };
+        var json = global::System.Text.Json.JsonSerializer.Serialize(payload);
+
+        var all = await _pageRepo.GetAllAsync();
+        var page = all.FirstOrDefault(p => p.Slug.Equals("social-links", StringComparison.OrdinalIgnoreCase));
+        if (page == null)
+        {
+            page = new RanaMedia.Domain.Entities.StaticPage
+            {
+                Id = Guid.NewGuid(),
+                Slug = "social-links",
+                Title = "Social Media Links",
+                BodyHtml = json,
+                CreatedAt = DateTime.UtcNow
+            };
+            await _pageRepo.AddAsync(page);
+        }
+        else
+        {
+            page.BodyHtml = json;
+            page.UpdatedAt = DateTime.UtcNow;
+            await _pageRepo.UpdateAsync(page);
+        }
+
+        await _unitOfWork.SaveChangesAsync(ct);
+        return Ok(new
+        {
+            facebook = payload["facebook"],
+            instagram = payload["instagram"],
+            youtube = payload["youtube"]
+        });
+    }
+}
+

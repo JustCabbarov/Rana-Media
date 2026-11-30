@@ -291,7 +291,13 @@
       draftSavedBackend: 'Yarımçıq məqalə Qaralama (Draft) kimi saxlanıldı.',
       draftRestored: 'Yarımçıq qalmış qaralama bərpa olundu.',
       btnDiscardDraft: 'Qaralamanı təmizlə',
-      toggleSidebar: 'Menyunu aç / bağla'
+      toggleSidebar: 'Menyunu aç / bağla',
+      tabSocial: 'Sosial Media',
+      titleSocial: 'Sosial Media Linkləri',
+      loadingSocial: 'Sosial media linkləri yüklənir…',
+      socialIntro: 'Saytın yuxarı menyusunda, mega-menyuda və footer bölməsində görünən Facebook, Instagram və YouTube keçidlərini buradan tənzimləyin.',
+      btnSaveSocial: 'Linkləri Yadda Saxla',
+      toastSocialSaved: 'Sosial media linkləri yeniləndi!'
     },
     en: {
       pageTitle: 'Rana Studio | Editorial Admin & SEO Analysis',
@@ -565,7 +571,13 @@
       draftSavedBackend: 'Unfinished article saved as Draft.',
       draftRestored: 'Unfinished draft restored.',
       btnDiscardDraft: 'Discard draft',
-      toggleSidebar: 'Toggle sidebar'
+      toggleSidebar: 'Toggle sidebar',
+      tabSocial: 'Social Media',
+      titleSocial: 'Social Media Links',
+      loadingSocial: 'Loading social links…',
+      socialIntro: 'Configure the Facebook, Instagram, and YouTube links shown in the site header, mega-menu, and footer.',
+      btnSaveSocial: 'Save Links',
+      toastSocialSaved: 'Social media links updated!'
     }
   };
 
@@ -871,7 +883,8 @@
       moderation: t('titleModeration'),
       submissions: t('titleSubmissions'),
       media: t('titleMedia'),
-      users: t('titleUsers')
+      users: t('titleUsers'),
+      social: t('titleSocial')
     };
 
     var publicHref = '../index.html';
@@ -902,10 +915,11 @@
               (isMod ? '<button type="button" class="admin-nav-btn' + (Admin.tab === 'moderation' ? ' is-active' : '') + '" data-admin-tab="moderation">' + U.escapeHtml(t('tabModeration')) + '</button>' : '') +
               (isEditor ? '<button type="button" class="admin-nav-btn' + (Admin.tab === 'submissions' ? ' is-active' : '') + '" data-admin-tab="submissions">' + U.escapeHtml(t('tabSubmissions')) + '</button>' : '') +
             '</div>' +
-            (isAdmin
+            (isAdmin || isEditor
               ? '<div class="admin-nav-group">' +
                   '<div class="admin-nav-label">' + U.escapeHtml(t('navSystem')) + '</div>' +
-                  '<button type="button" class="admin-nav-btn' + (Admin.tab === 'users' ? ' is-active' : '') + '" data-admin-tab="users">' + U.escapeHtml(t('tabUsers')) + '</button>' +
+                  '<button type="button" class="admin-nav-btn' + (Admin.tab === 'social' ? ' is-active' : '') + '" data-admin-tab="social">' + U.escapeHtml(t('tabSocial')) + '</button>' +
+                  (isAdmin ? '<button type="button" class="admin-nav-btn' + (Admin.tab === 'users' ? ' is-active' : '') + '" data-admin-tab="users">' + U.escapeHtml(t('tabUsers')) + '</button>' : '') +
                 '</div>'
               : '') +
           '</nav>' +
@@ -981,6 +995,7 @@
       case 'submissions': return loadSubmissionsTab();
       case 'media': return loadMediaTab();
       case 'users': return loadUsersTab();
+      case 'social': return loadSocialTab();
       default: return loadDashboard();
     }
   }
@@ -2439,6 +2454,42 @@
       }
     }
     refresh();
+  }
+
+  /* ---------------------- 9. SOCIAL MEDIA LINKS ---------------------- */
+  async function loadSocialTab() {
+    wsEl().innerHTML = '<p style="font-family:var(--font-mono);font-size:13px;">' + U.escapeHtml(t('loadingSocial')) + '</p>';
+    try {
+      var data = await Rana.api.adminGetSocialLinks();
+      wsEl().innerHTML =
+        '<div class="paper-panel" style="max-width:720px;">' +
+          '<h2 class="paper-panel__title" style="margin-bottom:8px;">' + U.escapeHtml(t('titleSocial')) + '</h2>' +
+          '<p style="color:var(--ink-mid);margin:0 0 20px;font-size:14px;">' + U.escapeHtml(t('socialIntro')) + '</p>' +
+          '<form id="social-links-form" class="form-grid">' +
+            '<div class="field-group"><label class="field-label">Facebook URL</label><input type="text" name="facebook" class="field-input" value="' + U.escapeHtml(data.facebook || '') + '" placeholder="https://facebook.com/..." /></div>' +
+            '<div class="field-group"><label class="field-label">Instagram URL</label><input type="text" name="instagram" class="field-input" value="' + U.escapeHtml(data.instagram || '') + '" placeholder="https://instagram.com/..." /></div>' +
+            '<div class="field-group"><label class="field-label">YouTube URL</label><input type="text" name="youtube" class="field-input" value="' + U.escapeHtml(data.youtube || '') + '" placeholder="https://youtube.com/@..." /></div>' +
+            '<div style="margin-top:8px;"><button type="submit" class="aeon-btn">' + U.escapeHtml(t('btnSaveSocial')) + '</button></div>' +
+          '</form>' +
+        '</div>';
+
+      document.getElementById('social-links-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var f = e.target;
+        try {
+          await Rana.api.adminSaveSocialLinks({
+            facebook: f.facebook.value,
+            instagram: f.instagram.value,
+            youtube: f.youtube.value
+          });
+          UI.toast(t('toastSocialSaved'), 'success');
+        } catch (err) {
+          UI.toast(err.message || 'Error', 'warn');
+        }
+      });
+    } catch (err) {
+      wsEl().innerHTML = '<div class="paper-panel"><p style="color:var(--seo-red);">' + U.escapeHtml(err.message) + '</p></div>';
+    }
   }
 
   global.RanaAdmin = { boot: boot, setLang: setLang };

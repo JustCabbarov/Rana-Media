@@ -223,6 +223,7 @@
     submitPitch: function (body) { return request('/api/pitches', { method: 'POST', body: body }); },
     submitSyndication: function (body) { return request('/api/syndication', { method: 'POST', body: body }); },
     getStaticPage: function (slug) { return request('/api/pages/' + encodeURIComponent(slug)); },
+    getSocialLinks: function () { return request('/api/social-links'); },
 
     // Reader: Library, PageMarks, Comments, Notifications
     getLibrary: function () { return request('/api/Library'); },
@@ -319,6 +320,8 @@
     adminRemoveRole: function (userId, roleName) {
       return request('/api/Auth/remove-role', { method: 'DELETE', body: { userId: userId, roleName: roleName } });
     },
-    adminDeleteUser: function (userId) { return request('/api/Auth/delete/User' + qs({ userId: userId }), { method: 'DELETE' }); }
+    adminDeleteUser: function (userId) { return request('/api/Auth/delete/User' + qs({ userId: userId }), { method: 'DELETE' }); },
+    adminGetSocialLinks: function () { return request('/api/admin/social-links'); },
+    adminSaveSocialLinks: function (dto) { return request('/api/admin/social-links', { method: 'PUT', body: dto }); }
   };
 })(window);

@@ -22,6 +22,11 @@
     };
 
     renderChrome();
+    Rana.api.getSocialLinks().then(function (links) {
+      Rana.state = Rana.state || {};
+      Rana.state.socialLinks = links || {};
+      renderChrome();
+    }).catch(function () {});
     await Rana.auth.initSession();
     Rana.ui.renderHeader();
     await Rana.router.resolve();
