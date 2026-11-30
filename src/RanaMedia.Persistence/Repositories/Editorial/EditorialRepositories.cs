@@ -236,7 +236,7 @@ public class TopicRepository : GenericRepository<Topic>, ITopicRepository
 
     public async Task<Topic?> GetBySlugWithSectionAsync(string slug, string? sectionSlug = null, CancellationToken ct = default)
     {
-        var query = _dbSet.AsNoTracking()
+        var query = _dbSet.AsNoTrackingWithIdentityResolution()
             .Include(t => t.Section).ThenInclude(s => s.Topics.OrderBy(st => st.Title))
             .Where(t => t.Slug == slug);
 
