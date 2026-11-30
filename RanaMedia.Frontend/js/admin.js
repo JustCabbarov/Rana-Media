@@ -1641,7 +1641,6 @@
 
     wsEl().innerHTML =
       '<div class="composer-split">' +
-        '<aside id="yoast-card-mount"></aside>' +
         '<div>' +
           '<div class="paper-panel">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">' +
@@ -1741,6 +1740,7 @@
             '</div>' +
           '</div>' +
         '</div>' +
+        '<aside id="yoast-card-mount"></aside>' +
       '</div>';
 
     document.getElementById('cmp-type').value = c.type || 'Essay';

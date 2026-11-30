@@ -393,7 +393,7 @@ body.admin-body {
    ========================================================================== */
 .composer-split {
   display: grid;
-  grid-template-columns: 360px minmax(0, 1fr);
+  grid-template-columns: 1fr;
   gap: 24px;
   align-items: start;
 }
@@ -476,8 +476,7 @@ mark.seo-hl-active {
 
 /* Yoast-Style SEO Card (Matching Reference Screenshot) */
 .yoast-card {
-  position: sticky;
-  top: 20px;
+  position: static;
   background: #ffffff;
   border: 1px solid var(--border-mid);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
