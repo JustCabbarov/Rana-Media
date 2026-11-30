@@ -2140,7 +2140,7 @@
               '<button type="button" class="aeon-btn ' + (mode === 'moderated' ? '' : 'aeon-btn--secondary') + '" data-mod-mode="moderated">' + U.escapeHtml(t('modModerated')) + '</button>' +
             '</div>' +
           '</div>' +
-          '<div class="form-grid form-grid--3" style="margin-bottom:16px;">' +
+          '<div class="mod-filter-bar">' +
             '<input type="search" id="mod-search" class="field-input" value="' + U.escapeHtml(searchQ) + '" placeholder="' + U.escapeHtml(t('modSearchPh')) + '" />' +
             '<select id="mod-article-filter" class="field-select">' +
               '<option value="">' + U.escapeHtml(t('modAllArticles')) + '</option>' +

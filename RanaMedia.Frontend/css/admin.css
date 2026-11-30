@@ -391,6 +391,30 @@ body.admin-body {
 /* ==========================================================================
    Split-Pane Editorial Composer & Yoast-Style SEO Analysis Card
    ========================================================================== */
+.mod-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.5fr) minmax(180px, 1fr) minmax(180px, 1fr);
+  gap: 10px;
+  padding: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 16px;
+}
+
+.mod-filter-bar .field-input,
+.mod-filter-bar .field-select {
+  height: 38px;
+  padding: 6px 12px;
+  font-size: 13.5px;
+  background: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .mod-filter-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
 .composer-split {
   display: grid;
   grid-template-columns: 1fr;
@@ -399,7 +423,31 @@ body.admin-body {
 }
 
 @media (max-width: 1200px) {
-  .composer-split {
+  .mod-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.5fr) minmax(180px, 1fr) minmax(180px, 1fr);
+  gap: 10px;
+  padding: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 16px;
+}
+
+.mod-filter-bar .field-input,
+.mod-filter-bar .field-select {
+  height: 38px;
+  padding: 6px 12px;
+  font-size: 13.5px;
+  background: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .mod-filter-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.composer-split {
     grid-template-columns: 1fr;
   }
 }
