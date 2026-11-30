@@ -32,10 +32,16 @@ body.admin-body {
   min-height: 100dvh;
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);
+  transition: grid-template-columns 0.2s ease;
+}
+
+.admin-shell.is-sidebar-collapsed {
+  grid-template-columns: 0 minmax(0, 1fr);
 }
 
 @media (max-width: 960px) {
-  .admin-shell {
+  .admin-shell,
+  .admin-shell.is-sidebar-collapsed {
     grid-template-columns: 1fr;
   }
 }
@@ -50,6 +56,16 @@ body.admin-body {
   top: 0;
   height: 100dvh;
   overflow-y: auto;
+  overflow-x: hidden;
+  transition: opacity 0.2s ease;
+}
+
+.admin-shell.is-sidebar-collapsed .admin-sidebar {
+  padding: 0;
+  border-right: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
 
 @media (max-width: 960px) {
@@ -58,6 +74,9 @@ body.admin-body {
     height: auto;
     border-right: 0;
     border-bottom: 1px solid var(--border-hairline);
+  }
+  .admin-shell.is-sidebar-collapsed .admin-sidebar {
+    display: none;
   }
 }
 
@@ -145,6 +164,30 @@ body.admin-body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+.admin-topbar__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-mid);
+  background: #ffffff;
+  color: var(--ink-black);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-sidebar-toggle:hover {
+  background: var(--cream-bg);
+  border-color: var(--ink-black);
 }
 
 .admin-topbar__title {
@@ -350,7 +393,7 @@ body.admin-body {
    ========================================================================== */
 .composer-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) 410px;
+  grid-template-columns: 360px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
@@ -407,17 +450,17 @@ body.admin-body {
 
 .composer-body-textarea {
   width: 100%;
-  min-height: 360px;
-  padding: 16px;
+  min-height: 520px;
+  padding: 18px;
   border: 1px solid var(--border-mid);
   font-family: var(--font-mono);
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.65;
   resize: vertical;
 }
 
 .composer-preview-pane {
-  min-height: 360px;
+  min-height: 520px;
   padding: 24px 28px;
   border: 1px solid var(--border-mid);
   background: #ffffff;

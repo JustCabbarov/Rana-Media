@@ -282,6 +282,7 @@
     adminGetContributors: function () { return request('/api/admin/contributors'); },
     adminCreateContributor: function (dto) { return request('/api/admin/contributors', { method: 'POST', body: dto }); },
     adminDeleteContributor: function (id) { return request('/api/admin/contributors/' + id, { method: 'DELETE' }); },
+    adminCreateSection: function (dto) { return request('/api/admin/sections', { method: 'POST', body: dto }); },
     adminGetComments: function (params) { return request('/api/admin/comments' + qs(params)); },
     adminModerateComment: function (id, moderate, reason) {
       return request('/api/admin/comments/' + id + '/' + (moderate ? 'moderate' : 'unmoderate'), {

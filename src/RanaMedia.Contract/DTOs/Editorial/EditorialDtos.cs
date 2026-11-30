@@ -271,6 +271,14 @@ public class SectionCatalogDTO : SectionSummaryDTO
     public List<TopicOptionDTO> Topics { get; set; } = new();
 }
 
+public class CreateSectionDTO
+{
+    public string Title { get; set; } = string.Empty;
+    public string? Slug { get; set; }
+    public string? Description { get; set; }
+    public string? AccentColorHex { get; set; }
+}
+
 public class AdminArticleListItemDTO
 {
     public Guid Id { get; set; }

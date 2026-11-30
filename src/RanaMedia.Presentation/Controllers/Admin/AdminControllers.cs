@@ -109,6 +109,22 @@ public class AdminContributorsController : ControllerBase
     }
 }
 
+[Route("api/admin/sections")]
+[ApiController]
+[Authorize(Roles = "Admin,Editor")]
+public class AdminSectionsController : ControllerBase
+{
+    private readonly ISectionService _sectionService;
+    public AdminSectionsController(ISectionService sectionService) => _sectionService = sectionService;
+
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] CreateSectionDTO request, CancellationToken ct)
+    {
+        var created = await _sectionService.CreateSectionAsync(request, ct);
+        return StatusCode(StatusCodes.Status201Created, created);
+    }
+}
+
 [Route("api/admin/comments")]
 [ApiController]
 [Authorize(Roles = "Admin,Moderator")]

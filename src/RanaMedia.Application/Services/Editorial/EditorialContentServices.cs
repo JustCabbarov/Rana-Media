@@ -620,6 +620,59 @@ public class SectionService : ISectionService
         };
         return dto;
     }
+
+    public async Task<SectionCatalogDTO> CreateSectionAsync(CreateSectionDTO request, CancellationToken ct = default)
+    {
+        var title = (request.Title ?? string.Empty).Trim();
+        if (string.IsNullOrWhiteSpace(title))
+            throw new BadRequestException("Bölmə adı boş ola bilməz.");
+
+        var rawSlug = string.IsNullOrWhiteSpace(request.Slug) ? title : request.Slug.Trim();
+        var slug = NormalizeSlug(rawSlug);
+        if (string.IsNullOrWhiteSpace(slug))
+            slug = "section-" + Guid.NewGuid().ToString("N")[..6];
+
+        var existing = await _sectionRepository.GetAllWithTopicsAsync(ct);
+        if (existing.Any(s => s.Slug.Equals(slug, StringComparison.OrdinalIgnoreCase)))
+            slug = slug + "-" + Guid.NewGuid().ToString("N")[..4];
+
+        var color = string.IsNullOrWhiteSpace(request.AccentColorHex) ? "#14532d" : request.AccentColorHex.Trim();
+        var desc = (request.Description ?? string.Empty).Trim();
+
+        var section = new Section
+        {
+            Id = Guid.NewGuid(),
+            Title = title,
+            Slug = slug,
+            Description = desc,
+            MetaDescription = desc,
+            AccentColorHex = color,
+            SortOrder = existing.Count + 1,
+            CreatedAt = DateTime.UtcNow
+        };
+
+        await _sectionRepository.AddAsync(section, ct);
+        await _sectionRepository.SaveChangesAsync(ct);
+
+        return new SectionCatalogDTO
+        {
+            Id = section.Id,
+            Slug = section.Slug,
+            Title = section.Title,
+            AccentColorHex = section.AccentColorHex,
+            Description = section.Description,
+            Topics = new List<TopicOptionDTO>()
+        };
+    }
+
+    private static string NormalizeSlug(string input)
+    {
+        var s = input.Trim().ToLowerInvariant()
+            .Replace("ə", "e").Replace("ü", "u").Replace("ö", "o")
+            .Replace("ğ", "g").Replace("ş", "s").Replace("ç", "c").Replace("ı", "i");
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"[^a-z0-9]+", "-").Trim('-');
+        return s;
+    }
 }
 
 public class TopicService : ITopicService
@@ -652,6 +705,59 @@ public class TopicService : ITopicService
             EndCursor = cursor
         };
         return dto;
+    }
+
+    public async Task<SectionCatalogDTO> CreateSectionAsync(CreateSectionDTO request, CancellationToken ct = default)
+    {
+        var title = (request.Title ?? string.Empty).Trim();
+        if (string.IsNullOrWhiteSpace(title))
+            throw new BadRequestException("Bölmə adı boş ola bilməz.");
+
+        var rawSlug = string.IsNullOrWhiteSpace(request.Slug) ? title : request.Slug.Trim();
+        var slug = NormalizeSlug(rawSlug);
+        if (string.IsNullOrWhiteSpace(slug))
+            slug = "section-" + Guid.NewGuid().ToString("N")[..6];
+
+        var existing = await _sectionRepository.GetAllWithTopicsAsync(ct);
+        if (existing.Any(s => s.Slug.Equals(slug, StringComparison.OrdinalIgnoreCase)))
+            slug = slug + "-" + Guid.NewGuid().ToString("N")[..4];
+
+        var color = string.IsNullOrWhiteSpace(request.AccentColorHex) ? "#14532d" : request.AccentColorHex.Trim();
+        var desc = (request.Description ?? string.Empty).Trim();
+
+        var section = new Section
+        {
+            Id = Guid.NewGuid(),
+            Title = title,
+            Slug = slug,
+            Description = desc,
+            MetaDescription = desc,
+            AccentColorHex = color,
+            SortOrder = existing.Count + 1,
+            CreatedAt = DateTime.UtcNow
+        };
+
+        await _sectionRepository.AddAsync(section, ct);
+        await _sectionRepository.SaveChangesAsync(ct);
+
+        return new SectionCatalogDTO
+        {
+            Id = section.Id,
+            Slug = section.Slug,
+            Title = section.Title,
+            AccentColorHex = section.AccentColorHex,
+            Description = section.Description,
+            Topics = new List<TopicOptionDTO>()
+        };
+    }
+
+    private static string NormalizeSlug(string input)
+    {
+        var s = input.Trim().ToLowerInvariant()
+            .Replace("ə", "e").Replace("ü", "u").Replace("ö", "o")
+            .Replace("ğ", "g").Replace("ş", "s").Replace("ç", "c").Replace("ı", "i");
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"[^a-z0-9]+", "-").Trim('-');
+        return s;
     }
 }
 

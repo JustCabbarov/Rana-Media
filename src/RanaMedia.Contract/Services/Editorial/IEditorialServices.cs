@@ -48,6 +48,7 @@ public interface ISectionService
     Task<List<SectionSummaryDTO>> GetAllSectionsAsync(CancellationToken ct = default);
     Task<List<SectionCatalogDTO>> GetCatalogAsync(CancellationToken ct = default);
     Task<SectionDetailDTO> GetSectionBySlugAsync(string slug, string sort = "latest", string? afterCursor = null, int first = 24, CancellationToken ct = default);
+    Task<SectionCatalogDTO> CreateSectionAsync(CreateSectionDTO request, CancellationToken ct = default);
 }
 
 public interface ITopicService

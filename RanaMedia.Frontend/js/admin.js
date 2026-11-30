@@ -275,7 +275,15 @@
       toastRoleCreated: 'Rol yaradıldı!',
       toastRoleAssigned: 'Rol təyin edildi.',
       toastRoleRemoved: 'Rol silindi.',
-      confirmDelUser: 'İstifadəçini silmək istədiyinizə əminsiniz?'
+      confirmDelUser: 'İstifadəçini silmək istədiyinizə əminsiniz?',
+      btnAddSection: '+ Yeni Bölmə',
+      promptNewSection: 'Yeni bölmənin adını daxil edin:',
+      toastSectionAdded: 'Yeni bölmə əlavə edildi!',
+      draftAutoSaved: 'Qaralama avtomatik saxlanıldı',
+      draftSavedBackend: 'Yarımçıq məqalə Qaralama (Draft) kimi saxlanıldı.',
+      draftRestored: 'Yarımçıq qalmış qaralama bərpa olundu.',
+      btnDiscardDraft: 'Qaralamanı təmizlə',
+      toggleSidebar: 'Menyunu aç / bağla'
     },
     en: {
       pageTitle: 'Rana Studio | Editorial Admin & SEO Analysis',
@@ -533,18 +541,30 @@
       toastRoleCreated: 'Role created!',
       toastRoleAssigned: 'Role assigned.',
       toastRoleRemoved: 'Role removed.',
-      confirmDelUser: 'Are you sure you want to delete this user?'
+      confirmDelUser: 'Are you sure you want to delete this user?',
+      btnAddSection: '+ Add Section',
+      promptNewSection: 'Enter new section title:',
+      toastSectionAdded: 'New section added!',
+      draftAutoSaved: 'Draft auto-saved',
+      draftSavedBackend: 'Unfinished article saved as Draft.',
+      draftRestored: 'Unfinished draft restored.',
+      btnDiscardDraft: 'Discard draft',
+      toggleSidebar: 'Toggle sidebar'
     }
   };
 
   var Admin = {
     lang: loadInitialLang(),
+    sidebarOpen: (function () { try { return global.localStorage.getItem('rana_admin_sidebar_open') === '1'; } catch (_) { return false; } })(),
     tab: 'dashboard',
     editingArticleId: null,
     catalog: null,
     contributors: [],
     uploadedMedia: [],
     composer: null,
+    composerDirty: false,
+    composerRestoredDraft: false,
+    draftTimer: null,
     seoTimer: null,
     activeHighlightRuleId: null,
     previewMode: false
@@ -636,6 +656,88 @@
       seoResult: null,
       showSynonymsInput: false
     };
+  }
+
+  function draftStorageKey(articleId) {
+    return 'rana_admin_draft_' + (articleId || 'new');
+  }
+
+  function saveLocalDraft() {
+    if (!Admin.composer) return;
+    try {
+      var copy = Object.assign({}, Admin.composer);
+      delete copy.seoResult;
+      global.localStorage.setItem(draftStorageKey(Admin.editingArticleId), JSON.stringify(copy));
+      var st = document.getElementById('cmp-draft-status');
+      if (st) st.textContent = t('draftAutoSaved');
+    } catch (_) {}
+  }
+
+  function loadLocalDraft(articleId) {
+    try {
+      var raw = global.localStorage.getItem(draftStorageKey(articleId));
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (_) { return null; }
+  }
+
+  function clearLocalDraft(articleId) {
+    try { global.localStorage.removeItem(draftStorageKey(articleId)); } catch (_) {}
+  }
+
+  function scheduleLocalDraftSave() {
+    Admin.composerDirty = true;
+    if (Admin.draftTimer) clearTimeout(Admin.draftTimer);
+    Admin.draftTimer = setTimeout(function () {
+      if (Admin.tab === 'composer') {
+        syncComposerFromDom();
+        saveLocalDraft();
+      }
+    }, 450);
+  }
+
+  async function autoSaveDraftOnLeave() {
+    if (Admin.tab !== 'composer' || !Admin.composerDirty || !Admin.composer) return;
+    syncComposerFromDom();
+    saveLocalDraft();
+
+    var c = Admin.composer;
+    var hasTitle = !!(c.title && c.title.trim());
+    var hasBody = !!(c.bodyHtml && c.bodyHtml.replace(/<[^>]+>/g, '').trim());
+    if (!hasTitle && !hasBody) return;
+    if (!c.sectionId && Admin.catalog && Admin.catalog[0]) c.sectionId = Admin.catalog[0].id;
+    if (!c.sectionId) return;
+
+    // Auto-persist to backend as Draft if creating a new article or editing an existing Draft
+    if (!Admin.editingArticleId || c.status === 'Draft') {
+      try {
+        var payload = Object.assign({}, c);
+        delete payload.seoResult;
+        delete payload.showSynonymsInput;
+        payload.status = 'Draft';
+        payload.title = (c.title || '').trim() || ('Qaralama ' + new Date().toLocaleTimeString());
+        payload.standfirstShort = (c.standfirstShort || '').trim() || payload.title;
+        payload.bodyHtml = hasBody ? c.bodyHtml : '<p></p>';
+        payload.slug = U.slugify(payload.slug || payload.title) + (!c.slug && !Admin.editingArticleId ? '-' + Date.now().toString(36).slice(-4) : '');
+        if (!payload.primaryTopicId) payload.primaryTopicId = null;
+        if (!payload.editorId) payload.editorId = null;
+        if (!payload.scheduledAt) payload.scheduledAt = null;
+        payload.topicIds = payload.primaryTopicId ? [payload.primaryTopicId] : [];
+
+        var res = Admin.editingArticleId
+          ? await Rana.api.adminUpdateArticle(Admin.editingArticleId, payload)
+          : await Rana.api.adminCreateArticle(payload);
+        if (res && res.article && res.article.id) {
+          clearLocalDraft(Admin.editingArticleId);
+          Admin.editingArticleId = res.article.id;
+          clearLocalDraft(res.article.id);
+          Admin.composerDirty = false;
+          UI.toast(t('draftSavedBackend'), 'success');
+        }
+      } catch (_) {
+        // Local draft remains safely stored in localStorage
+      }
+    }
   }
 
   /* ---------------------- AUTH GATE & BOOTSTRAP ---------------------- */
@@ -759,7 +861,7 @@
     var publicHref = '../index.html';
 
     rootEl().innerHTML =
-      '<div class="admin-shell">' +
+      '<div class="admin-shell' + (Admin.sidebarOpen ? '' : ' is-sidebar-collapsed') + '" id="admin-shell">' +
         '<aside class="admin-sidebar">' +
           '<div class="admin-brand">' +
             UI.ICONS.ranaWordmark() +
@@ -798,7 +900,10 @@
         '</aside>' +
         '<div class="admin-main">' +
           '<header class="admin-topbar">' +
-            '<h1 class="admin-topbar__title">' + U.escapeHtml(tabTitles[Admin.tab] || 'Studio') + '</h1>' +
+            '<div class="admin-topbar__title-wrap">' +
+              '<button type="button" class="admin-sidebar-toggle" id="admin-sidebar-toggle" title="' + U.escapeHtml(t('toggleSidebar')) + '" aria-label="' + U.escapeHtml(t('toggleSidebar')) + '">' + UI.ICONS.menu(18) + '</button>' +
+              '<h1 class="admin-topbar__title">' + U.escapeHtml(tabTitles[Admin.tab] || 'Studio') + '</h1>' +
+            '</div>' +
             '<div class="admin-topbar__user">' +
               langSwitcherHtml() +
               '<span>' + U.escapeHtml(user.fullName || user.email) + '</span>' +
@@ -810,13 +915,34 @@
       '</div>';
 
     bindLangSwitchers(rootEl());
+    var sbToggle = document.getElementById('admin-sidebar-toggle');
+    if (sbToggle) {
+      sbToggle.addEventListener('click', function () {
+        Admin.sidebarOpen = !Admin.sidebarOpen;
+        try { global.localStorage.setItem('rana_admin_sidebar_open', Admin.sidebarOpen ? '1' : '0'); } catch (_) {}
+        var shell = document.getElementById('admin-shell');
+        if (shell) shell.classList.toggle('is-sidebar-collapsed', !Admin.sidebarOpen);
+      });
+    }
     document.getElementById('admin-logout-btn').addEventListener('click', Rana.auth.logout);
     document.querySelectorAll('[data-admin-tab]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', async function () {
         var next = btn.getAttribute('data-admin-tab');
+        if (Admin.tab === 'composer' && next !== 'composer') {
+          await autoSaveDraftOnLeave();
+        }
         if (next === 'composer' && Admin.tab !== 'composer') {
           Admin.editingArticleId = null;
-          Admin.composer = defaultComposer();
+          var savedDraft = loadLocalDraft('new');
+          if (savedDraft) {
+            Admin.composer = Object.assign(defaultComposer(), savedDraft);
+            Admin.composerRestoredDraft = true;
+            Admin.composerDirty = true;
+          } else {
+            Admin.composer = defaultComposer();
+            Admin.composerRestoredDraft = false;
+            Admin.composerDirty = false;
+          }
           Admin.activeHighlightRuleId = null;
           Admin.previewMode = false;
         }
@@ -1515,10 +1641,15 @@
 
     wsEl().innerHTML =
       '<div class="composer-split">' +
+        '<aside id="yoast-card-mount"></aside>' +
         '<div>' +
           '<div class="paper-panel">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">' +
-              '<button type="button" id="cmp-back-list" class="aeon-btn aeon-btn--ghost" style="padding:7px 12px;font-size:12px;">' + U.escapeHtml(t('btnBackArticles')) + '</button>' +
+              '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+                '<button type="button" id="cmp-back-list" class="aeon-btn aeon-btn--ghost" style="padding:7px 12px;font-size:12px;">' + U.escapeHtml(t('btnBackArticles')) + '</button>' +
+                '<span id="cmp-draft-status" style="font-family:var(--font-mono);font-size:11px;color:var(--ink-light);">' + (Admin.composerRestoredDraft ? U.escapeHtml(t('draftRestored')) : '') + '</span>' +
+                (Admin.composerRestoredDraft ? '<button type="button" id="cmp-discard-draft" class="aeon-btn aeon-btn--ghost" style="padding:4px 8px;font-size:11px;color:var(--aeon-red);">' + U.escapeHtml(t('btnDiscardDraft')) + '</button>' : '') +
+              '</div>' +
               '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
                 (Admin.editingArticleId ? '<button type="button" id="cmp-save-seo-only" class="aeon-btn aeon-btn--secondary">' + U.escapeHtml(t('btnAnalyzeSaveSeo')) + '</button>' : '') +
                 '<button type="button" id="cmp-save-article" class="aeon-btn">' + U.escapeHtml(Admin.editingArticleId ? t('btnUpdateArticle') : t('btnPublishSave')) + '</button>' +
@@ -1533,9 +1664,9 @@
               '</div>' +
             '</div>' +
             '<div class="form-grid form-grid--2" style="margin-top:14px;">' +
-              '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblSection')) + '</label><select id="cmp-section" class="field-select">' +
+              '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblSection')) + '</label><div style="display:flex;gap:6px;"><select id="cmp-section" class="field-select">' +
                 sections.map(function (s) { return '<option value="' + s.id + '">' + U.escapeHtml(s.title) + '</option>'; }).join('') +
-              '</select></div>' +
+              '</select><button type="button" id="cmp-add-section-btn" class="aeon-btn aeon-btn--secondary" style="white-space:nowrap;padding:8px 12px;font-size:12px;">' + U.escapeHtml(t('btnAddSection')) + '</button></div></div>' +
               '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblTopic')) + '</label><select id="cmp-topic" class="field-select"><option value="">' + U.escapeHtml(t('optNone')) + '</option>' +
                 topics.map(function (tp) { return '<option value="' + tp.id + '">' + U.escapeHtml(tp.title) + '</option>'; }).join('') +
               '</select></div>' +
@@ -1610,7 +1741,6 @@
             '</div>' +
           '</div>' +
         '</div>' +
-        '<aside id="yoast-card-mount"></aside>' +
       '</div>';
 
     document.getElementById('cmp-type').value = c.type || 'Essay';
@@ -1622,10 +1752,51 @@
     document.getElementById('cmp-editor').value = c.editorId || '';
     document.getElementById('cmp-vid-hoster').value = c.videoHoster || 'None';
 
-    document.getElementById('cmp-back-list').addEventListener('click', function () {
+    document.getElementById('cmp-back-list').addEventListener('click', async function () {
+      await autoSaveDraftOnLeave();
       Admin.tab = 'articles';
       renderShell();
       loadArticlesList();
+    });
+
+    var discardDraftBtn = document.getElementById('cmp-discard-draft');
+    if (discardDraftBtn) {
+      discardDraftBtn.addEventListener('click', function () {
+        clearLocalDraft(Admin.editingArticleId || 'new');
+        Admin.composer = defaultComposer();
+        Admin.composerDirty = false;
+        Admin.composerRestoredDraft = false;
+        renderComposer();
+      });
+    }
+
+    var addSecBtn = document.getElementById('cmp-add-section-btn');
+    if (addSecBtn) {
+      addSecBtn.addEventListener('click', async function () {
+        var title = await UI.promptModal({ title: t('btnAddSection'), message: t('promptNewSection'), required: true });
+        if (!title || !title.trim()) return;
+        try {
+          var created = await Rana.api.adminCreateSection({ title: title.trim() });
+          Admin.catalog = (Admin.catalog || []).concat([created]);
+          var secSelect = document.getElementById('cmp-section');
+          if (secSelect) {
+            var opt = document.createElement('option');
+            opt.value = created.id;
+            opt.textContent = created.title;
+            secSelect.appendChild(opt);
+            secSelect.value = created.id;
+            secSelect.dispatchEvent(new Event('change'));
+          }
+          UI.toast(t('toastSectionAdded'), 'success');
+        } catch (err) {
+          UI.toast(err.message || 'Error', 'warn');
+        }
+      });
+    }
+
+    wsEl().querySelectorAll('input, textarea, select').forEach(function (el) {
+      el.addEventListener('input', scheduleLocalDraftSave);
+      el.addEventListener('change', scheduleLocalDraftSave);
     });
 
     document.getElementById('cmp-title').addEventListener('input', function (e) {
@@ -1743,7 +1914,11 @@
         var res = Admin.editingArticleId
           ? await Rana.api.adminUpdateArticle(Admin.editingArticleId, payload)
           : await Rana.api.adminCreateArticle(payload);
+        clearLocalDraft(Admin.editingArticleId);
+        clearLocalDraft('new');
         Admin.editingArticleId = res.article.id;
+        Admin.composerDirty = false;
+        Admin.composerRestoredDraft = false;
         if (res.seoAnalysis) Admin.composer.seoResult = res.seoAnalysis;
         UI.toast(t('toastArticleSaved'), 'success');
         renderShell();
@@ -2134,6 +2309,13 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && Rana.ui && Rana.ui.closeModal) Rana.ui.closeModal();
+  });
+
+  global.addEventListener('beforeunload', function () {
+    if (Admin.tab === 'composer' && Admin.composerDirty) {
+      syncComposerFromDom();
+      saveLocalDraft();
+    }
   });
 
   document.addEventListener('DOMContentLoaded', boot);
