@@ -279,6 +279,8 @@
       btnAddSection: '+ Yeni Bölmə',
       promptNewSection: 'Yeni bölmənin adını daxil edin:',
       toastSectionAdded: 'Yeni bölmə əlavə edildi!',
+      confirmDelSection: '"{name}" bölməsini silmək istədiyinizə əminsiniz?',
+      toastSectionDeleted: 'Bölmə silindi.',
       draftAutoSaved: 'Qaralama avtomatik saxlanıldı',
       draftSavedBackend: 'Yarımçıq məqalə Qaralama (Draft) kimi saxlanıldı.',
       draftRestored: 'Yarımçıq qalmış qaralama bərpa olundu.',
@@ -545,6 +547,8 @@
       btnAddSection: '+ Add Section',
       promptNewSection: 'Enter new section title:',
       toastSectionAdded: 'New section added!',
+      confirmDelSection: 'Are you sure you want to delete section "{name}"?',
+      toastSectionDeleted: 'Section deleted.',
       draftAutoSaved: 'Draft auto-saved',
       draftSavedBackend: 'Unfinished article saved as Draft.',
       draftRestored: 'Unfinished draft restored.',
@@ -1665,7 +1669,7 @@
             '<div class="form-grid form-grid--2" style="margin-top:14px;">' +
               '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblSection')) + '</label><div style="display:flex;gap:6px;"><select id="cmp-section" class="field-select">' +
                 sections.map(function (s) { return '<option value="' + s.id + '">' + U.escapeHtml(s.title) + '</option>'; }).join('') +
-              '</select><button type="button" id="cmp-add-section-btn" class="aeon-btn aeon-btn--secondary" style="white-space:nowrap;padding:8px 12px;font-size:12px;">' + U.escapeHtml(t('btnAddSection')) + '</button></div></div>' +
+              '</select><button type="button" id="cmp-add-section-btn" class="aeon-btn aeon-btn--secondary" style="white-space:nowrap;padding:8px 12px;font-size:12px;">' + U.escapeHtml(t('btnAddSection')) + '</button><button type="button" id="cmp-del-section-btn" class="aeon-btn aeon-btn--danger" style="white-space:nowrap;padding:8px 10px;font-size:12px;">' + U.escapeHtml(t('btnDelete')) + '</button></div></div>' +
               '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblTopic')) + '</label><select id="cmp-topic" class="field-select"><option value="">' + U.escapeHtml(t('optNone')) + '</option>' +
                 topics.map(function (tp) { return '<option value="' + tp.id + '">' + U.escapeHtml(tp.title) + '</option>'; }).join('') +
               '</select></div>' +
@@ -1788,6 +1792,31 @@
             secSelect.dispatchEvent(new Event('change'));
           }
           UI.toast(t('toastSectionAdded'), 'success');
+        } catch (err) {
+          UI.toast(err.message || 'Error', 'warn');
+        }
+      });
+    }
+
+    var delSecBtn = document.getElementById('cmp-del-section-btn');
+    if (delSecBtn) {
+      delSecBtn.addEventListener('click', async function () {
+        var secSelect = document.getElementById('cmp-section');
+        if (!secSelect || !secSelect.value) return;
+        var secId = secSelect.value;
+        var secObj = (Admin.catalog || []).find(function (s) { return s.id === secId; });
+        var secName = (secObj && secObj.title) || secSelect.options[secSelect.selectedIndex].textContent;
+        if (!(await UI.confirmModal({ message: t('confirmDelSection', { name: secName }), danger: true }))) return;
+        try {
+          await Rana.api.adminDeleteSection(secId);
+          Admin.catalog = (Admin.catalog || []).filter(function (s) { return s.id !== secId; });
+          var opt = secSelect.querySelector('option[value="' + secId + '"]');
+          if (opt) opt.remove();
+          if (secSelect.options.length > 0) {
+            secSelect.selectedIndex = 0;
+            secSelect.dispatchEvent(new Event('change'));
+          }
+          UI.toast(t('toastSectionDeleted'), 'success');
         } catch (err) {
           UI.toast(err.message || 'Error', 'warn');
         }

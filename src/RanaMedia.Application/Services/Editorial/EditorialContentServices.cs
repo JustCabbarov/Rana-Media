@@ -667,6 +667,18 @@ public class SectionService : ISectionService
         };
     }
 
+    public async Task DeleteSectionAsync(Guid id, CancellationToken ct = default)
+    {
+        var section = await _sectionRepository.GetByIdAsync(id)
+            ?? throw new NotFoundException("Bölmə tapılmadı.");
+
+        if (_articleRepository.Query().Any(a => a.SectionId == id))
+            throw new ConflictException("Bu bölməyə bağlı məqalələr olduğu üçün silinə bilməz.");
+
+        await _sectionRepository.DeleteAsync(id);
+        await _unitOfWork.SaveChangesAsync(ct);
+    }
+
     private static string NormalizeSlug(string input)
     {
         var s = input.Trim().ToLowerInvariant()

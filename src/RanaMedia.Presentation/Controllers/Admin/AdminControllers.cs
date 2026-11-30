@@ -123,6 +123,13 @@ public class AdminSectionsController : ControllerBase
         var created = await _sectionService.CreateSectionAsync(request, ct);
         return StatusCode(StatusCodes.Status201Created, created);
     }
+
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken ct)
+    {
+        await _sectionService.DeleteSectionAsync(id, ct);
+        return NoContent();
+    }
 }
 
 [Route("api/admin/comments")]
