@@ -281,6 +281,12 @@
       toastSectionAdded: 'Yeni bölmə əlavə edildi!',
       confirmDelSection: '"{name}" bölməsini silmək istədiyinizə əminsiniz?',
       toastSectionDeleted: 'Bölmə silindi.',
+      modSearchPh: 'Şərh, oxucu və ya məqalə axtar…',
+      modAllArticles: 'Bütün Məqalələr',
+      modGroupNone: 'Siyahı (Qruplaşdırmadan)',
+      modGroupArticle: 'Məqaləyə görə qruplaşdır',
+      modGroupUser: 'Oxucuya görə qruplaşdır',
+      modCountBadge: '{n} şərh',
       draftAutoSaved: 'Qaralama avtomatik saxlanıldı',
       draftSavedBackend: 'Yarımçıq məqalə Qaralama (Draft) kimi saxlanıldı.',
       draftRestored: 'Yarımçıq qalmış qaralama bərpa olundu.',
@@ -549,6 +555,12 @@
       toastSectionAdded: 'New section added!',
       confirmDelSection: 'Are you sure you want to delete section "{name}"?',
       toastSectionDeleted: 'Section deleted.',
+      modSearchPh: 'Search comment, reader, or article…',
+      modAllArticles: 'All Articles',
+      modGroupNone: 'List (No Grouping)',
+      modGroupArticle: 'Group by Article',
+      modGroupUser: 'Group by Reader',
+      modCountBadge: '{n} comments',
       draftAutoSaved: 'Draft auto-saved',
       draftSavedBackend: 'Unfinished article saved as Draft.',
       draftRestored: 'Unfinished draft restored.',
@@ -2036,76 +2048,171 @@
   /* ---------------------- 5. COMMENT MODERATION ---------------------- */
   async function loadModerationTab() {
     var mode = 'all';
+    var pageNumber = 1;
+    var pageSize = 50;
+    var searchQ = '';
+    var articleFilter = '';
+    var groupBy = 'none';
+    var cachedPage = null;
+
+    function renderCommentRow(c) {
+      return '<tr>' +
+        '<td><strong>' + U.escapeHtml(c.userName) + '</strong><div style="font-size:12px;color:var(--ink-mid);">' + U.escapeHtml(c.articleTitle) + '</div><div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-light);">' + U.formatDateTime(c.createdAt) + '</div></td>' +
+        '<td style="max-width:420px;">' + U.escapeHtml(c.bodyHtml) + (c.moderationReason ? '<div style="margin-top:4px;font-size:12px;color:var(--seo-red);">' + U.escapeHtml(t('lblReason')) + ' ' + U.escapeHtml(c.moderationReason) + '</div>' : '') + '</td>' +
+        '<td style="font-family:var(--font-mono);font-size:12px;">' + U.escapeHtml(t('lblLikes')) + ': ' + c.likesCount + ' · ' + U.escapeHtml(t('lblReplies')) + ': ' + c.repliesCount + '<br/>' + U.escapeHtml(t('lblReports')) + ': <strong style="color:' + (c.reportsCount > 0 ? 'var(--seo-red)' : 'inherit') + ';">' + c.reportsCount + '</strong><br/>' + (c.isModerated ? '<span class="status-pill status-pill--Red">' + U.escapeHtml(t('stHidden')) + '</span>' : '<span class="status-pill status-pill--Green">' + U.escapeHtml(t('stVisible')) + '</span>') + (c.isFeatured ? ' <span class="comment-badge">' + U.escapeHtml(t('badgeFeatured')) + '</span>' : '') + '</td>' +
+        '<td style="white-space:nowrap;">' +
+          (c.isModerated
+            ? '<button type="button" class="aeon-btn aeon-btn--secondary" data-unmod="' + c.id + '">' + U.escapeHtml(t('btnRestore')) + '</button> '
+            : '<button type="button" class="aeon-btn aeon-btn--secondary" data-mod="' + c.id + '">' + U.escapeHtml(t('btnHide')) + '</button> ') +
+          '<button type="button" class="aeon-btn aeon-btn--ghost" data-feat="' + c.id + '" data-feat-next="' + (!c.isFeatured) + '" style="padding:7px 10px;font-size:12px;">' + U.escapeHtml(c.isFeatured ? t('btnUnfeature') : t('btnFeature')) + '</button> ' +
+          '<button type="button" class="aeon-btn aeon-btn--ghost" data-del-cmt="' + c.id + '" style="padding:7px 10px;font-size:12px;color:var(--seo-red);">' + U.escapeHtml(t('btnDelete')) + '</button>' +
+        '</td>' +
+      '</tr>';
+    }
+
+    function renderView() {
+      var page = cachedPage || { items: [], totalCount: 0, totalPages: 1 };
+      var allItems = page.items || [];
+
+      var articleCounts = {};
+      allItems.forEach(function (c) {
+        var title = c.articleTitle || '-';
+        articleCounts[title] = (articleCounts[title] || 0) + 1;
+      });
+      var uniqueArticles = Object.keys(articleCounts).sort();
+
+      var q = searchQ.trim().toLowerCase();
+      var filtered = allItems.filter(function (c) {
+        if (articleFilter && (c.articleTitle || '-') !== articleFilter) return false;
+        if (q) {
+          var hay = ((c.userName || '') + ' ' + (c.articleTitle || '') + ' ' + (c.bodyHtml || '')).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      var rowsHtml = '';
+      if (!filtered.length) {
+        rowsHtml = '<tr><td colspan="4" style="text-align:center;color:var(--ink-mid);padding:28px;">' + U.escapeHtml(t('noCommentsFound')) + '</td></tr>';
+      } else if (groupBy === 'article' || groupBy === 'user') {
+        var groups = {};
+        filtered.forEach(function (c) {
+          var key = groupBy === 'article' ? (c.articleTitle || '-') : (c.userName || '-');
+          if (!groups[key]) groups[key] = [];
+          groups[key].push(c);
+        });
+        rowsHtml = Object.keys(groups).map(function (gKey) {
+          var list = groups[gKey];
+          return '<tr style="background:var(--cream-bg);">' +
+            '<td colspan="4" style="font-weight:700;color:var(--ink-black);padding:10px 14px;border-top:2px solid var(--border-mid);">' +
+              U.escapeHtml(gKey) + ' <span class="admin-role-chip" style="margin-left:8px;">' + U.escapeHtml(t('modCountBadge', { n: list.length })) + '</span>' +
+            '</td>' +
+          '</tr>' + list.map(renderCommentRow).join('');
+        }).join('');
+      } else {
+        rowsHtml = filtered.map(renderCommentRow).join('');
+      }
+
+      var totalPages = Math.max(1, page.totalPages || Math.ceil((page.totalCount || 0) / pageSize));
+
+      wsEl().innerHTML =
+        '<div class="paper-panel">' +
+          '<div class="paper-panel__header">' +
+            '<h2 class="paper-panel__title">' + U.escapeHtml(t('modHeading', { n: page.totalCount })) + '</h2>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" class="aeon-btn ' + (mode === 'all' ? '' : 'aeon-btn--secondary') + '" data-mod-mode="all">' + U.escapeHtml(t('modAll')) + '</button>' +
+              '<button type="button" class="aeon-btn ' + (mode === 'reported' ? '' : 'aeon-btn--secondary') + '" data-mod-mode="reported">' + U.escapeHtml(t('modReported')) + '</button>' +
+              '<button type="button" class="aeon-btn ' + (mode === 'moderated' ? '' : 'aeon-btn--secondary') + '" data-mod-mode="moderated">' + U.escapeHtml(t('modModerated')) + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="form-grid form-grid--3" style="margin-bottom:16px;">' +
+            '<input type="search" id="mod-search" class="field-input" value="' + U.escapeHtml(searchQ) + '" placeholder="' + U.escapeHtml(t('modSearchPh')) + '" />' +
+            '<select id="mod-article-filter" class="field-select">' +
+              '<option value="">' + U.escapeHtml(t('modAllArticles')) + '</option>' +
+              uniqueArticles.map(function (a) {
+                return '<option value="' + U.escapeHtml(a) + '"' + (articleFilter === a ? ' selected' : '') + '>' + U.escapeHtml(a) + ' (' + articleCounts[a] + ')</option>';
+              }).join('') +
+            '</select>' +
+            '<select id="mod-group-by" class="field-select">' +
+              '<option value="none"' + (groupBy === 'none' ? ' selected' : '') + '>' + U.escapeHtml(t('modGroupNone')) + '</option>' +
+              '<option value="article"' + (groupBy === 'article' ? ' selected' : '') + '>' + U.escapeHtml(t('modGroupArticle')) + '</option>' +
+              '<option value="user"' + (groupBy === 'user' ? ' selected' : '') + '>' + U.escapeHtml(t('modGroupUser')) + '</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>' + U.escapeHtml(t('thReaderArticle')) + '</th><th>' + U.escapeHtml(t('thComment')) + '</th><th>' + U.escapeHtml(t('thSignals')) + '</th><th>' + U.escapeHtml(t('thActions')) + '</th></tr></thead><tbody>' +
+            rowsHtml +
+          '</tbody></table></div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">' +
+            '<span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-mid);">' + U.escapeHtml(t('totalPage', { total: page.totalCount || 0, page: pageNumber, pages: totalPages })) + '</span>' +
+            '<div style="display:flex;gap:8px;">' +
+              '<button type="button" id="mod-prev" class="aeon-btn aeon-btn--secondary"' + (pageNumber <= 1 ? ' disabled' : '') + '>' + U.escapeHtml(t('btnPrev')) + '</button>' +
+              '<button type="button" id="mod-next" class="aeon-btn aeon-btn--secondary"' + (pageNumber >= totalPages ? ' disabled' : '') + '>' + U.escapeHtml(t('btnNext')) + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      var srchEl = document.getElementById('mod-search');
+      if (srchEl) {
+        srchEl.addEventListener('input', function (e) {
+          searchQ = e.target.value;
+          var curPos = e.target.selectionStart;
+          renderView();
+          var again = document.getElementById('mod-search');
+          if (again) { again.focus(); try { again.setSelectionRange(curPos, curPos); } catch (_) {} }
+        });
+      }
+      var artEl = document.getElementById('mod-article-filter');
+      if (artEl) artEl.addEventListener('change', function (e) { articleFilter = e.target.value; renderView(); });
+      var grpEl = document.getElementById('mod-group-by');
+      if (grpEl) grpEl.addEventListener('change', function (e) { groupBy = e.target.value; renderView(); });
+
+      var prevBtn = document.getElementById('mod-prev');
+      if (prevBtn) prevBtn.addEventListener('click', function () { if (pageNumber > 1) { pageNumber--; refresh(); } });
+      var nextBtn = document.getElementById('mod-next');
+      if (nextBtn) nextBtn.addEventListener('click', function () { if (pageNumber < totalPages) { pageNumber++; refresh(); } });
+
+      wsEl().querySelectorAll('[data-mod-mode]').forEach(function (b) {
+        b.addEventListener('click', function () { mode = b.getAttribute('data-mod-mode'); pageNumber = 1; refresh(); });
+      });
+      wsEl().querySelectorAll('[data-mod]').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          var reason = await UI.promptModal({ title: t('btnHide'), message: t('promptHideReason'), defaultValue: t('defaultHideReason') });
+          if (reason === null) return;
+          await Rana.api.adminModerateComment(b.getAttribute('data-mod'), true, reason);
+          UI.toast(t('toastCommentHidden'));
+          refresh();
+        });
+      });
+      wsEl().querySelectorAll('[data-unmod]').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          await Rana.api.adminModerateComment(b.getAttribute('data-unmod'), false, null);
+          UI.toast(t('toastCommentRestored'), 'success');
+          refresh();
+        });
+      });
+      wsEl().querySelectorAll('[data-feat]').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          await Rana.api.adminFeatureComment(b.getAttribute('data-feat'), b.getAttribute('data-feat-next') === 'true');
+          refresh();
+        });
+      });
+      wsEl().querySelectorAll('[data-del-cmt]').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          if (!(await UI.confirmModal({ message: t('confirmDelComment'), danger: true }))) return;
+          await Rana.api.deleteComment(b.getAttribute('data-del-cmt'));
+          refresh();
+        });
+      });
+    }
+
     async function refresh() {
       wsEl().innerHTML = '<p style="font-family:var(--font-mono);font-size:13px;">' + U.escapeHtml(t('loadingComments')) + '</p>';
-      var params = { pageNumber: 1, pageSize: 40 };
+      var params = { pageNumber: pageNumber, pageSize: pageSize };
       if (mode === 'reported') params.onlyReported = true;
       if (mode === 'moderated') params.onlyModerated = true;
       try {
-        var page = await Rana.api.adminGetComments(params);
-        var items = page.items || [];
-        wsEl().innerHTML =
-          '<div class="paper-panel">' +
-            '<div class="paper-panel__header">' +
-              '<h2 class="paper-panel__title">' + U.escapeHtml(t('modHeading', { n: page.totalCount })) + '</h2>' +
-              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-                '<button type="button" class="aeon-btn aeon-btn--secondary" data-mod-mode="all">' + U.escapeHtml(t('modAll')) + '</button>' +
-                '<button type="button" class="aeon-btn aeon-btn--secondary" data-mod-mode="reported">' + U.escapeHtml(t('modReported')) + '</button>' +
-                '<button type="button" class="aeon-btn aeon-btn--secondary" data-mod-mode="moderated">' + U.escapeHtml(t('modModerated')) + '</button>' +
-              '</div>' +
-            '</div>' +
-            '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>' + U.escapeHtml(t('thReaderArticle')) + '</th><th>' + U.escapeHtml(t('thComment')) + '</th><th>' + U.escapeHtml(t('thSignals')) + '</th><th>' + U.escapeHtml(t('thActions')) + '</th></tr></thead><tbody>' +
-              (items.length
-                ? items.map(function (c) {
-                    return '<tr>' +
-                      '<td><strong>' + U.escapeHtml(c.userName) + '</strong><div style="font-size:12px;color:var(--ink-mid);">' + U.escapeHtml(c.articleTitle) + '</div><div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-light);">' + U.formatDateTime(c.createdAt) + '</div></td>' +
-                      '<td style="max-width:420px;">' + U.escapeHtml(c.bodyHtml) + (c.moderationReason ? '<div style="margin-top:4px;font-size:12px;color:var(--seo-red);">' + U.escapeHtml(t('lblReason')) + ' ' + U.escapeHtml(c.moderationReason) + '</div>' : '') + '</td>' +
-                      '<td style="font-family:var(--font-mono);font-size:12px;">' + U.escapeHtml(t('lblLikes')) + ': ' + c.likesCount + ' · ' + U.escapeHtml(t('lblReplies')) + ': ' + c.repliesCount + '<br/>' + U.escapeHtml(t('lblReports')) + ': <strong style="color:' + (c.reportsCount > 0 ? 'var(--seo-red)' : 'inherit') + ';">' + c.reportsCount + '</strong><br/>' + (c.isModerated ? '<span class="status-pill status-pill--Red">' + U.escapeHtml(t('stHidden')) + '</span>' : '<span class="status-pill status-pill--Green">' + U.escapeHtml(t('stVisible')) + '</span>') + (c.isFeatured ? ' <span class="comment-badge">' + U.escapeHtml(t('badgeFeatured')) + '</span>' : '') + '</td>' +
-                      '<td style="white-space:nowrap;">' +
-                        (c.isModerated
-                          ? '<button type="button" class="aeon-btn aeon-btn--secondary" data-unmod="' + c.id + '">' + U.escapeHtml(t('btnRestore')) + '</button> '
-                          : '<button type="button" class="aeon-btn aeon-btn--secondary" data-mod="' + c.id + '">' + U.escapeHtml(t('btnHide')) + '</button> ') +
-                        '<button type="button" class="aeon-btn aeon-btn--ghost" data-feat="' + c.id + '" data-feat-next="' + (!c.isFeatured) + '" style="padding:7px 10px;font-size:12px;">' + U.escapeHtml(c.isFeatured ? t('btnUnfeature') : t('btnFeature')) + '</button> ' +
-                        '<button type="button" class="aeon-btn aeon-btn--ghost" data-del-cmt="' + c.id + '" style="padding:7px 10px;font-size:12px;color:var(--seo-red);">' + U.escapeHtml(t('btnDelete')) + '</button>' +
-                      '</td>' +
-                    '</tr>';
-                  }).join('')
-                : '<tr><td colspan="4" style="text-align:center;color:var(--ink-mid);padding:28px;">' + U.escapeHtml(t('noCommentsFound')) + '</td></tr>') +
-            '</tbody></table></div>' +
-          '</div>';
-
-        wsEl().querySelectorAll('[data-mod-mode]').forEach(function (b) {
-          b.addEventListener('click', function () { mode = b.getAttribute('data-mod-mode'); refresh(); });
-        });
-        wsEl().querySelectorAll('[data-mod]').forEach(function (b) {
-          b.addEventListener('click', async function () {
-            var reason = await UI.promptModal({ title: t('btnHide'), message: t('promptHideReason'), defaultValue: t('defaultHideReason') });
-            if (reason === null) return;
-            await Rana.api.adminModerateComment(b.getAttribute('data-mod'), true, reason);
-            UI.toast(t('toastCommentHidden'));
-            refresh();
-          });
-        });
-        wsEl().querySelectorAll('[data-unmod]').forEach(function (b) {
-          b.addEventListener('click', async function () {
-            await Rana.api.adminModerateComment(b.getAttribute('data-unmod'), false, null);
-            UI.toast(t('toastCommentRestored'), 'success');
-            refresh();
-          });
-        });
-        wsEl().querySelectorAll('[data-feat]').forEach(function (b) {
-          b.addEventListener('click', async function () {
-            await Rana.api.adminFeatureComment(b.getAttribute('data-feat'), b.getAttribute('data-feat-next') === 'true');
-            refresh();
-          });
-        });
-        wsEl().querySelectorAll('[data-del-cmt]').forEach(function (b) {
-          b.addEventListener('click', async function () {
-            if (!(await UI.confirmModal({ message: t('confirmDelComment'), danger: true }))) return;
-            await Rana.api.deleteComment(b.getAttribute('data-del-cmt'));
-            refresh();
-          });
-        });
+        cachedPage = await Rana.api.adminGetComments(params);
+        renderView();
       } catch (err) {
         wsEl().innerHTML = '<div class="paper-panel"><p style="color:var(--seo-red);">' + U.escapeHtml(err.message) + '</p></div>';
       }
