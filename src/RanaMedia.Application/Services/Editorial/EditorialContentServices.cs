@@ -329,8 +329,14 @@ public class ArticleService : IArticleService
     {
         if (request == null) throw new NotNullExceptions();
         var slug = request.Slug.Trim().ToLowerInvariant();
-        if (await _articleRepository.SlugExistsAsync(slug, null, ct))
-            throw new ConflictException($"Bu slug artıq mövcuddur: {slug}", "DUPLICATE_SLUG");
+        var slugTaken = await _articleRepository.Query().IgnoreQueryFilters().AnyAsync(a => a.Slug == slug, ct);
+        if (slugTaken)
+        {
+            if (request.Status == ArticleStatus.Draft)
+                slug = $"{slug}-{Guid.NewGuid().ToString("N")[..4]}";
+            else
+                throw new ConflictException($"Bu slug artıq mövcuddur: {slug}", "DUPLICATE_SLUG");
+        }
 
         _ = await _sectionRepository.GetByIdAsync(request.SectionId)
             ?? throw new NotFoundException($"Bölmə tapılmadı: {request.SectionId}");
@@ -371,7 +377,7 @@ public class ArticleService : IArticleService
             ?? throw new NotFoundException($"Məqalə tapılmadı: {id}");
 
         var slug = request.Slug.Trim().ToLowerInvariant();
-        if (await _articleRepository.SlugExistsAsync(slug, id, ct))
+        if (await _articleRepository.Query().IgnoreQueryFilters().AnyAsync(a => a.Slug == slug && a.Id != id, ct))
             throw new ConflictException($"Bu slug artıq mövcuddur: {slug}", "DUPLICATE_SLUG");
 
         article.Title = request.Title.Trim();
