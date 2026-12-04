@@ -112,7 +112,7 @@
       btnAnalyzeSaveSeo: 'SEO-nu Analiz Et və Saxla',
       btnUpdateArticle: 'Məqaləni Yenilə',
       btnPublishSave: 'Məqaləni Saxla / Dərc Et',
-      phHeadline: 'Məqalə Başlığı (məs. Why anything exists)',
+      phHeadline: 'Başlıq',
       lblSlug: 'URL Slug',
       phSlug: 'avtomatik-slug',
       lblType: 'Növ',
@@ -123,9 +123,49 @@
       lblShortStandfirst: 'Qısa Anons (Kartda)',
       phShortStandfirst: 'Kartlarda görünən qısa təsvir cümləsi',
       lblLongStandfirst: 'Uzun Alt Başlıq (Hero)',
-      lblBodyHtml: 'Məqalənin HTML Mətni',
-      toolWriteHtml: 'HTML Yaz',
+      lblBodyHtml: 'Məqalə Mətni',
+      toolWriteHtml: 'Yaz',
       toolPreviewHl: 'Önizləmə + SEO Vurğulama',
+      toolHtmlView: 'HTML görünüşü',
+      phStoryEditor: 'Hekayənizi yazın…',
+      phHeadingInline: 'Başlıq…',
+      phPullquoteInline: 'Vurğulanan sitat…',
+      lblArticleFont: 'Mətn şrifti:',
+      editorShortcutHint: 'Qısa yollar: ## H2 · ### H3 · > Sitat · - Siyahı',
+      plusMenuTitle: 'Blok əlavə et',
+      blkImage: 'Şəkil',
+      blkLinkEmbed: 'Keçid / Embed',
+      blkLinkTitle: 'Keçid başlığı',
+      blkVideo: 'Video əlavə et',
+      blkCode: 'Kod bloku',
+      blkDivider: 'Ayırıcı xətt',
+      blkPullquote: 'Vurğulu sitat',
+      bubbleToolbarAria: 'Mətn formatlama',
+      fmtBold: 'Qalın',
+      fmtItalic: 'Kursiv',
+      fmtUnderline: 'Altı xətli',
+      fmtLink: 'Keçid',
+      fmtQuote: 'Blok sitat',
+      fmtBullets: 'Siyahı',
+      fmtNumbers: 'Nömrəli siyahı',
+      fmtFontSel: 'Seçili mətnin şrifti',
+      fontDefaultOpt: 'Şrift',
+      imgModalTitle: 'Şəkil əlavə et',
+      imgModalSub: 'Cihazdan şəkil yükləyin və ya şəkil URL-i yapışdırın.',
+      imgUploadDevice: 'Cihazdan yüklə',
+      imgDragHint: 'Həmçinin şəkli birbaşa mətnin içinə sürükləyib buraxa və ya Ctrl+V ilə yapışdıra bilərsiniz.',
+      orLabel: 'və ya',
+      imgPasteUrl: 'Şəkil URL-i',
+      imgAltLabel: 'Alt mətn (SEO üçün)',
+      imgAltPh: 'Şəklin qısa təsviri…',
+      cancelBtn: 'Ləğv et',
+      insertBtn: 'Əlavə et',
+      promptVideoUrl: 'YouTube və ya Vimeo video linkini daxil edin:',
+      promptLinkEmbedTitle: 'Kartda görünəcək başlıq:',
+      toastInvalidVideoUrl: 'Düzgün YouTube və ya Vimeo linki daxil edin.',
+      toastUploadErr: 'Şəkil yüklənərkən xəta baş verdi.',
+      draftSaving: 'Saxlanılır…',
+      draftSaved: 'Saxlanıldı',
       toolParagraph: 'Paraqraf',
       toolPullquote: 'Sitat (Pullquote)',
       toolQuote: 'Blok Sitat',
@@ -392,7 +432,7 @@
       btnAnalyzeSaveSeo: 'Analyze & Save SEO',
       btnUpdateArticle: 'Update Article',
       btnPublishSave: 'Publish / Save Article',
-      phHeadline: 'Article Headline (e.g. Why anything exists)',
+      phHeadline: 'Title',
       lblSlug: 'URL Slug',
       phSlug: 'auto-generated-slug',
       lblType: 'Type',
@@ -403,9 +443,49 @@
       lblShortStandfirst: 'Standfirst Short (Card Teaser)',
       phShortStandfirst: 'One crisp sentence shown on cards',
       lblLongStandfirst: 'Standfirst Long (Hero Subtitle)',
-      lblBodyHtml: 'Article Body HTML',
-      toolWriteHtml: 'Write HTML',
+      lblBodyHtml: 'Article Body',
+      toolWriteHtml: 'Write',
       toolPreviewHl: 'Preview + SEO Highlights',
+      toolHtmlView: 'HTML view',
+      phStoryEditor: 'Tell your story…',
+      phHeadingInline: 'Heading…',
+      phPullquoteInline: 'Pullquote…',
+      lblArticleFont: 'Article font:',
+      editorShortcutHint: 'Shortcuts: ## H2 · ### H3 · > Quote · - List',
+      plusMenuTitle: 'Add block',
+      blkImage: 'Image',
+      blkLinkEmbed: 'Link / Embed',
+      blkLinkTitle: 'Link title',
+      blkVideo: 'Video embed',
+      blkCode: 'Code block',
+      blkDivider: 'Divider',
+      blkPullquote: 'Pull quote',
+      bubbleToolbarAria: 'Text formatting',
+      fmtBold: 'Bold',
+      fmtItalic: 'Italic',
+      fmtUnderline: 'Underline',
+      fmtLink: 'Link',
+      fmtQuote: 'Blockquote',
+      fmtBullets: 'Bullet list',
+      fmtNumbers: 'Numbered list',
+      fmtFontSel: 'Selection font',
+      fontDefaultOpt: 'Font',
+      imgModalTitle: 'Insert Image',
+      imgModalSub: 'Upload an image from your device or paste an image URL.',
+      imgUploadDevice: 'Upload from device',
+      imgDragHint: 'You can also drag & drop or paste (Ctrl+V) images directly into the article.',
+      orLabel: 'or',
+      imgPasteUrl: 'Image URL',
+      imgAltLabel: 'Alt text (for SEO)',
+      imgAltPh: 'Short image description…',
+      cancelBtn: 'Cancel',
+      insertBtn: 'Insert',
+      promptVideoUrl: 'Enter a YouTube or Vimeo video URL:',
+      promptLinkEmbedTitle: 'Card title:',
+      toastInvalidVideoUrl: 'Please enter a valid YouTube or Vimeo URL.',
+      toastUploadErr: 'Error uploading image.',
+      draftSaving: 'Saving…',
+      draftSaved: 'Saved',
       toolParagraph: 'Paragraph',
       toolPullquote: 'Pullquote',
       toolQuote: 'Quote',
@@ -595,7 +675,9 @@
     draftTimer: null,
     seoTimer: null,
     activeHighlightRuleId: null,
-    previewMode: false
+    previewMode: false,
+    editorMode: 'write', // 'write' | 'preview' | 'html'
+    editorInstance: null
   };
 
   function t(key, vars) {
@@ -697,7 +779,10 @@
       delete copy.seoResult;
       global.localStorage.setItem(draftStorageKey(Admin.editingArticleId), JSON.stringify(copy));
       var st = document.getElementById('cmp-draft-status');
-      if (st) st.textContent = t('draftAutoSaved');
+      if (st) {
+        st.textContent = t('draftSaved');
+        st.classList.add('is-saved');
+      }
     } catch (_) {}
   }
 
@@ -715,6 +800,11 @@
 
   function scheduleLocalDraftSave() {
     Admin.composerDirty = true;
+    var st = document.getElementById('cmp-draft-status');
+    if (st) {
+      st.textContent = t('draftSaving');
+      st.classList.remove('is-saved');
+    }
     if (Admin.draftTimer) clearTimeout(Admin.draftTimer);
     Admin.draftTimer = setTimeout(function () {
       if (Admin.tab === 'composer') {
@@ -815,7 +905,7 @@
           '</form>' +
           '<div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:11.5px;gap:8px;flex-wrap:wrap;">' +
             '<a href="../index.html" style="text-decoration:underline;">' + U.escapeHtml(t('backToMag')) + '</a>' +
-            (hasUserButNoRole ? '<button type="button" id="admin-switch-acct" style="text-decoration:underline;color:var(--aeon-red);">' + U.escapeHtml(t('signOut')) + '</button>' : '<button type="button" id="fill-seed-hint" style="text-decoration:underline;color:var(--ink-mid);">' + U.escapeHtml(t('fillAdmin')) + '</button>') +
+            (hasUserButNoRole ? '<button type="button" id="admin-switch-acct" style="text-decoration:underline;color:var(--seo-red);">' + U.escapeHtml(t('signOut')) + '</button>' : '<button type="button" id="fill-seed-hint" style="text-decoration:underline;color:var(--ink-mid);">' + U.escapeHtml(t('fillAdmin')) + '</button>') +
           '</div>' +
           '<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:11px;color:var(--ink-mid);">' +
             '<span>API: ' + U.escapeHtml(Rana.config.API_BASE) + '</span>' +
@@ -925,7 +1015,7 @@
           '</nav>' +
           '<div class="admin-sidebar__footer">' +
             '<a href="' + publicHref + '" target="_blank">' + U.escapeHtml(t('viewPublicMag')) + '</a>' +
-            '<button type="button" id="admin-logout-btn" style="text-align:left;color:var(--aeon-red);">' + U.escapeHtml(t('signOut')) + '</button>' +
+            '<button type="button" id="admin-logout-btn" style="text-align:left;color:var(--seo-red);">' + U.escapeHtml(t('signOut')) + '</button>' +
           '</div>' +
         '</aside>' +
         '<div class="admin-main">' +
@@ -960,6 +1050,10 @@
         var next = btn.getAttribute('data-admin-tab');
         if (Admin.tab === 'composer' && next !== 'composer') {
           await autoSaveDraftOnLeave();
+          if (Admin.editorInstance) {
+            Admin.editorInstance.destroy();
+            Admin.editorInstance = null;
+          }
         }
         if (next === 'composer' && Admin.tab !== 'composer') {
           Admin.editingArticleId = null;
@@ -975,6 +1069,7 @@
           }
           Admin.activeHighlightRuleId = null;
           Admin.previewMode = false;
+          Admin.editorMode = 'write';
         }
         Admin.tab = next;
         renderShell();
@@ -1141,6 +1236,7 @@
       Admin.editingArticleId = id;
       Admin.activeHighlightRuleId = null;
       Admin.previewMode = false;
+      Admin.editorMode = 'write';
       Admin.composer = Object.assign(defaultComposer(), dto, {
         seoResult: dto.seoAnalysis || null,
         showSynonymsInput: !!(dto.synonyms && dto.synonyms.length)
@@ -1168,7 +1264,13 @@
     if (g('cmp-topic')) c.primaryTopicId = g('cmp-topic').value;
     if (g('cmp-short')) c.standfirstShort = g('cmp-short').value;
     if (g('cmp-long')) c.standfirstLong = g('cmp-long').value;
-    if (g('cmp-body')) c.bodyHtml = g('cmp-body').value;
+    if (Admin.editorMode === 'html' && g('cmp-body')) {
+      c.bodyHtml = g('cmp-body').value;
+    } else if (Admin.editorInstance) {
+      c.bodyHtml = Admin.editorInstance.getHtml();
+    } else if (g('cmp-body')) {
+      c.bodyHtml = g('cmp-body').value;
+    }
     if (g('cmp-meta-title')) c.metaTitle = g('cmp-meta-title').value;
     if (g('cmp-meta-desc')) c.metaDescription = g('cmp-meta-desc').value;
     if (g('cmp-tags')) c.tagNames = g('cmp-tags').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
@@ -1264,7 +1366,7 @@
     var box = document.getElementById('cmp-preview-box');
     if (!box) return;
     var html = applyHighlightMarkup(U.resolveBodyMediaUrls(Admin.composer.bodyHtml || ''));
-    box.innerHTML = '<div class="article-prose">' + html + '</div>';
+    box.innerHTML = '<div class="article-content article-prose">' + html + '</div>';
     if (Admin.activeHighlightRuleId) {
       var firstMark = box.querySelector('mark.seo-hl-active');
       if (firstMark) firstMark.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1474,7 +1576,7 @@
     }
 
     var synonymsHtml = c.showSynonymsInput
-      ? '<div style="margin-top:10px;padding:10px;background:#f4f8f5;border:1px solid var(--border-hairline);">' +
+      ? '<div style="margin-top:10px;padding:10px;background:var(--color-primary-tint);border:1px solid var(--border-hairline);">' +
           '<label class="field-label">' + U.escapeHtml(t('lblSynonymsInput')) + '</label>' +
           '<div style="display:flex;gap:6px;margin-top:4px;">' +
             '<input type="text" id="yoast-syn-input" class="field-input" style="padding:7px 10px;font-size:13px;" placeholder="' + U.escapeHtml(t('phAddSynonym')) + '" />' +
@@ -1491,10 +1593,10 @@
     var relatedHtml = (c.relatedKeyphrases || []).map(function (rk, idx) {
       var res = (seo.relatedKeyphraseResults || [])[idx];
       var rkStatus = res ? res.status : 'Orange';
-      return '<div style="margin-top:10px;padding:10px;background:#f5f9f6;border:1px solid var(--border-mid);">' +
+      return '<div style="margin-top:10px;padding:10px;background:var(--color-primary-tint);border:1px solid var(--border-mid);">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
           '<span style="font-family:var(--font-mono);font-size:11px;display:inline-flex;align-items:center;gap:6px;"><span class="seo-dot seo-dot--' + rkStatus + '"></span>' + U.escapeHtml(t('lblRelatedKpNum', { n: idx + 1 })) + (res ? ' (' + res.score + '/100)' : '') + '</span>' +
-          '<button type="button" data-del-rk="' + idx + '" style="font-family:var(--font-mono);font-size:11px;color:var(--aeon-red);">' + U.escapeHtml(t('btnRemove')) + '</button>' +
+          '<button type="button" data-del-rk="' + idx + '" style="font-family:var(--font-mono);font-size:11px;color:var(--seo-red);">' + U.escapeHtml(t('btnRemove')) + '</button>' +
         '</div>' +
         '<input type="text" class="field-input" style="padding:7px 10px;font-size:13px;" data-rk-input="' + idx + '" value="' + U.escapeHtml(rk.keyphrase || '') + '" placeholder="' + U.escapeHtml(t('phRelatedKp')) + '" />' +
       '</div>';
@@ -1643,27 +1745,51 @@
     }
   }
 
-  function toggleEditorPreviewUi(previewOn) {
-    Admin.previewMode = previewOn;
+  function toggleEditorPreviewUi(mode) {
+    if (mode === true) mode = 'preview';
+    else if (mode === false) mode = 'write';
+    var prevMode = Admin.editorMode || 'write';
+    Admin.editorMode = mode;
+    Admin.previewMode = (mode === 'preview');
+
+    var wysiwygBox = document.getElementById('cmp-wysiwyg-box');
     var ta = document.getElementById('cmp-body');
     var pv = document.getElementById('cmp-preview-box');
     var wBtn = document.getElementById('mode-write-btn');
     var pBtn = document.getElementById('mode-preview-btn');
-    if (!ta || !pv) return;
-    if (previewOn) {
+    var hBtn = document.getElementById('mode-html-btn');
+    if (!wysiwygBox || !ta || !pv) return;
+
+    // Sync outgoing view before switching
+    if (prevMode === 'html') {
       Admin.composer.bodyHtml = ta.value;
-      ta.classList.add('hidden');
-      pv.classList.remove('hidden');
-      renderBodyPreview();
-    } else {
-      pv.classList.add('hidden');
-      ta.classList.remove('hidden');
+      if (Admin.editorInstance && mode !== 'html') {
+        Admin.editorInstance.setHtml(ta.value);
+      }
+    } else if (prevMode === 'write' && Admin.editorInstance) {
+      Admin.composer.bodyHtml = Admin.editorInstance.getHtml();
     }
-    if (wBtn) wBtn.classList.toggle('is-active', !previewOn);
-    if (pBtn) pBtn.classList.toggle('is-active', previewOn);
+
+    wysiwygBox.classList.toggle('hidden', mode !== 'write');
+    pv.classList.toggle('hidden', mode !== 'preview');
+    ta.classList.toggle('hidden', mode !== 'html');
+
+    if (mode === 'preview') {
+      renderBodyPreview();
+    } else if (mode === 'html') {
+      ta.value = Admin.composer.bodyHtml || '<p></p>';
+    }
+
+    if (wBtn) wBtn.classList.toggle('is-active', mode === 'write');
+    if (pBtn) pBtn.classList.toggle('is-active', mode === 'preview');
+    if (hBtn) hBtn.classList.toggle('is-active', mode === 'html');
   }
 
   function renderComposer() {
+    if (Admin.editorInstance) {
+      Admin.editorInstance.destroy();
+      Admin.editorInstance = null;
+    }
     var c = Admin.composer;
     var sections = Admin.catalog || Rana.demo.sections;
     if (!c.sectionId && sections[0]) c.sectionId = sections[0].id;
@@ -1673,53 +1799,31 @@
     wsEl().innerHTML =
       '<div class="composer-split">' +
         '<div>' +
-          '<div class="paper-panel">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">' +
+          '<div class="paper-panel medium-composer-card">' +
+            '<div class="medium-composer-topbar">' +
               '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
-                '<button type="button" id="cmp-back-list" class="aeon-btn aeon-btn--ghost" style="padding:7px 12px;font-size:12px;">' + U.escapeHtml(t('btnBackArticles')) + '</button>' +
-                '<span id="cmp-draft-status" style="font-family:var(--font-mono);font-size:11px;color:var(--ink-light);">' + (Admin.composerRestoredDraft ? U.escapeHtml(t('draftRestored')) : '') + '</span>' +
-                (Admin.composerRestoredDraft ? '<button type="button" id="cmp-discard-draft" class="aeon-btn aeon-btn--ghost" style="padding:4px 8px;font-size:11px;color:var(--aeon-red);">' + U.escapeHtml(t('btnDiscardDraft')) + '</button>' : '') +
+                '<button type="button" id="cmp-back-list" class="aeon-btn aeon-btn--ghost" style="padding:7px 12px;font-size:12.5px;">' + U.escapeHtml(t('btnBackArticles')) + '</button>' +
+                '<span id="cmp-draft-status" class="medium-save-pill">' + U.escapeHtml(Admin.composerRestoredDraft ? t('draftRestored') : t('draftSaved')) + '</span>' +
+                (Admin.composerRestoredDraft ? '<button type="button" id="cmp-discard-draft" class="aeon-btn aeon-btn--ghost" style="padding:4px 8px;font-size:11px;color:var(--seo-red);">' + U.escapeHtml(t('btnDiscardDraft')) + '</button>' : '') +
               '</div>' +
-              '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
                 (Admin.editingArticleId ? '<button type="button" id="cmp-save-seo-only" class="aeon-btn aeon-btn--secondary">' + U.escapeHtml(t('btnAnalyzeSaveSeo')) + '</button>' : '') +
                 '<button type="button" id="cmp-save-article" class="aeon-btn">' + U.escapeHtml(Admin.editingArticleId ? t('btnUpdateArticle') : t('btnPublishSave')) + '</button>' +
               '</div>' +
             '</div>' +
-            '<input type="text" id="cmp-title" class="composer-title-input" value="' + U.escapeHtml(c.title) + '" placeholder="' + U.escapeHtml(t('phHeadline')) + '" />' +
-            '<div class="form-grid form-grid--2" style="margin-top:16px;">' +
-              '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblSlug')) + '</label><input type="text" id="cmp-slug" class="field-input" value="' + U.escapeHtml(c.slug) + '" placeholder="' + U.escapeHtml(t('phSlug')) + '" /></div>' +
-              '<div class="form-grid form-grid--2">' +
-                '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblType')) + '</label><select id="cmp-type" class="field-select"><option value="Essay">' + U.escapeHtml(t('tpEssay')) + '</option><option value="Video">' + U.escapeHtml(t('tpVideo')) + '</option><option value="Idea">' + U.escapeHtml(t('tpIdea')) + '</option><option value="Classic">' + U.escapeHtml(t('tpClassic')) + '</option></select></div>' +
-                '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblStatus')) + '</label><select id="cmp-status" class="field-select"><option value="Draft">' + U.escapeHtml(t('stDraft')) + '</option><option value="Published">' + U.escapeHtml(t('stPublished')) + '</option><option value="Scheduled">' + U.escapeHtml(t('stScheduled')) + '</option><option value="Archived">' + U.escapeHtml(t('stArchived')) + '</option></select></div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="form-grid form-grid--2" style="margin-top:14px;">' +
-              '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblSection')) + '</label><div style="display:flex;gap:6px;"><select id="cmp-section" class="field-select">' +
-                sections.map(function (s) { return '<option value="' + s.id + '">' + U.escapeHtml(s.title) + '</option>'; }).join('') +
-              '</select><button type="button" id="cmp-add-section-btn" class="aeon-btn aeon-btn--secondary" style="white-space:nowrap;padding:8px 12px;font-size:12px;">' + U.escapeHtml(t('btnAddSection')) + '</button><button type="button" id="cmp-del-section-btn" class="aeon-btn aeon-btn--danger" style="white-space:nowrap;padding:8px 10px;font-size:12px;">' + U.escapeHtml(t('btnDelete')) + '</button></div></div>' +
-              '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblTopic')) + '</label><select id="cmp-topic" class="field-select"><option value="">' + U.escapeHtml(t('optNone')) + '</option>' +
-                topics.map(function (tp) { return '<option value="' + tp.id + '">' + U.escapeHtml(tp.title) + '</option>'; }).join('') +
-              '</select></div>' +
-            '</div>' +
-            '<div class="form-grid" style="margin-top:14px;">' +
-              '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblShortStandfirst')) + '</label><input type="text" id="cmp-short" class="field-input" value="' + U.escapeHtml(c.standfirstShort) + '" placeholder="' + U.escapeHtml(t('phShortStandfirst')) + '" /></div>' +
-              '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblLongStandfirst')) + '</label><textarea id="cmp-long" class="field-textarea" style="min-height:68px;">' + U.escapeHtml(c.standfirstLong) + '</textarea></div>' +
-            '</div>' +
-            '<div style="margin-top:18px;">' +
-              '<label class="field-label" style="display:block;margin-bottom:6px;">' + U.escapeHtml(t('lblBodyHtml')) + '</label>' +
-              '<div class="editor-toolbar">' +
+
+            '<div class="medium-mode-bar">' +
+              '<div class="medium-mode-tabs">' +
                 '<button type="button" class="editor-tool-btn is-active" id="mode-write-btn">' + U.escapeHtml(t('toolWriteHtml')) + '</button>' +
                 '<button type="button" class="editor-tool-btn" id="mode-preview-btn">' + U.escapeHtml(t('toolPreviewHl')) + '</button>' +
-                '<span style="opacity:0.35;">|</span>' +
-                '<button type="button" class="editor-tool-btn" data-ins="h2">H2</button>' +
-                '<button type="button" class="editor-tool-btn" data-ins="h3">H3</button>' +
-                '<button type="button" class="editor-tool-btn" data-ins="p">' + U.escapeHtml(t('toolParagraph')) + '</button>' +
-                '<button type="button" class="editor-tool-btn" data-ins="pullquote">' + U.escapeHtml(t('toolPullquote')) + '</button>' +
-                '<button type="button" class="editor-tool-btn" data-ins="blockquote">' + U.escapeHtml(t('toolQuote')) + '</button>' +
-                '<button type="button" class="editor-tool-btn" data-ins="link">' + U.escapeHtml(t('toolLink')) + '</button>' +
-                '<label class="editor-tool-btn" style="cursor:pointer;">' + U.escapeHtml(t('toolUploadImg')) + '<input type="file" id="cmp-inline-img-file" accept="image/*" class="hidden" /></label>' +
               '</div>' +
-              '<textarea id="cmp-body" class="composer-body-textarea">' + U.escapeHtml(c.bodyHtml) + '</textarea>' +
+              '<button type="button" class="editor-html-toggle" id="mode-html-btn" title="HTML">&lt;/&gt; ' + U.escapeHtml(t('toolHtmlView')) + '</button>' +
+            '</div>' +
+
+            '<div class="medium-story-column">' +
+              '<input type="text" id="cmp-title" class="composer-title-input" value="' + U.escapeHtml(c.title) + '" placeholder="' + U.escapeHtml(t('phHeadline')) + '" />' +
+              '<div id="cmp-wysiwyg-box"></div>' +
+              '<textarea id="cmp-body" class="composer-body-textarea hidden">' + U.escapeHtml(c.bodyHtml) + '</textarea>' +
               '<div id="cmp-preview-box" class="composer-preview-pane hidden"></div>' +
             '</div>' +
           '</div>' +
@@ -1727,6 +1831,23 @@
           '<div class="paper-panel">' +
             '<h3 class="paper-panel__title" style="margin-bottom:16px;">' + U.escapeHtml(t('panelSnippetMeta')) + '</h3>' +
             '<div class="form-grid">' +
+              '<div class="form-grid form-grid--2">' +
+                '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblSlug')) + '</label><input type="text" id="cmp-slug" class="field-input" value="' + U.escapeHtml(c.slug) + '" placeholder="' + U.escapeHtml(t('phSlug')) + '" /></div>' +
+                '<div class="form-grid form-grid--2">' +
+                  '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblType')) + '</label><select id="cmp-type" class="field-select"><option value="Essay">' + U.escapeHtml(t('tpEssay')) + '</option><option value="Video">' + U.escapeHtml(t('tpVideo')) + '</option><option value="Idea">' + U.escapeHtml(t('tpIdea')) + '</option><option value="Classic">' + U.escapeHtml(t('tpClassic')) + '</option></select></div>' +
+                  '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblStatus')) + '</label><select id="cmp-status" class="field-select"><option value="Draft">' + U.escapeHtml(t('stDraft')) + '</option><option value="Published">' + U.escapeHtml(t('stPublished')) + '</option><option value="Scheduled">' + U.escapeHtml(t('stScheduled')) + '</option><option value="Archived">' + U.escapeHtml(t('stArchived')) + '</option></select></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="form-grid form-grid--2">' +
+                '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblSection')) + '</label><div style="display:flex;gap:6px;"><select id="cmp-section" class="field-select">' +
+                  sections.map(function (s) { return '<option value="' + s.id + '">' + U.escapeHtml(s.title) + '</option>'; }).join('') +
+                '</select><button type="button" id="cmp-add-section-btn" class="aeon-btn aeon-btn--secondary" style="white-space:nowrap;padding:8px 12px;font-size:12px;">' + U.escapeHtml(t('btnAddSection')) + '</button><button type="button" id="cmp-del-section-btn" class="aeon-btn aeon-btn--danger" style="white-space:nowrap;padding:8px 10px;font-size:12px;">' + U.escapeHtml(t('btnDelete')) + '</button></div></div>' +
+                '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblTopic')) + '</label><select id="cmp-topic" class="field-select"><option value="">' + U.escapeHtml(t('optNone')) + '</option>' +
+                  topics.map(function (tp) { return '<option value="' + tp.id + '">' + U.escapeHtml(tp.title) + '</option>'; }).join('') +
+                '</select></div>' +
+              '</div>' +
+              '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblShortStandfirst')) + '</label><input type="text" id="cmp-short" class="field-input" value="' + U.escapeHtml(c.standfirstShort) + '" placeholder="' + U.escapeHtml(t('phShortStandfirst')) + '" /></div>' +
+              '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblLongStandfirst')) + '</label><textarea id="cmp-long" class="field-textarea" style="min-height:68px;">' + U.escapeHtml(c.standfirstLong) + '</textarea></div>' +
               '<div class="form-grid form-grid--2">' +
                 '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblMetaTitle')) + '</label><input type="text" id="cmp-meta-title" class="field-input" value="' + U.escapeHtml(c.metaTitle || '') + '" placeholder="' + U.escapeHtml(t('phMetaTitle')) + '" /></div>' +
                 '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblTags')) + '</label><input type="text" id="cmp-tags" class="field-input" value="' + U.escapeHtml((c.tagNames || []).join(', ')) + '" placeholder="originals, classics" /></div>' +
@@ -1774,6 +1895,23 @@
         '<aside id="yoast-card-mount"></aside>' +
       '</div>';
 
+    Admin.editorInstance = Rana.WysiwygEditor.create({
+      container: document.getElementById('cmp-wysiwyg-box'),
+      initialHtml: c.bodyHtml || '<p></p>',
+      t: t,
+      onChange: function (html) {
+        Admin.composer.bodyHtml = html;
+        scheduleLocalDraftSave();
+        scheduleLiveSeo();
+      },
+      onUploadImage: async function (file) {
+        var up = await Rana.api.adminUploadMedia(file, 'Images');
+        Admin.uploadedMedia.unshift(up);
+        UI.toast(t('toastImgUploaded'), 'success');
+        return { url: up.relativeUrl, alt: Admin.composer.focusKeyphrase || '' };
+      }
+    });
+
     document.getElementById('cmp-type').value = c.type || 'Essay';
     document.getElementById('cmp-status').value = c.status || 'Draft';
     document.getElementById('cmp-section').value = c.sectionId || '';
@@ -1785,6 +1923,10 @@
 
     document.getElementById('cmp-back-list').addEventListener('click', async function () {
       await autoSaveDraftOnLeave();
+      if (Admin.editorInstance) {
+        Admin.editorInstance.destroy();
+        Admin.editorInstance = null;
+      }
       Admin.tab = 'articles';
       renderShell();
       loadArticlesList();
@@ -1876,32 +2018,12 @@
       }).join('');
     });
 
-    document.getElementById('mode-write-btn').addEventListener('click', function () { toggleEditorPreviewUi(false); });
-    document.getElementById('mode-preview-btn').addEventListener('click', function () { toggleEditorPreviewUi(true); });
-    if (Admin.previewMode) toggleEditorPreviewUi(true);
-
-    wsEl().querySelectorAll('[data-ins]').forEach(function (btn) {
-      btn.addEventListener('click', async function () {
-        var kind = btn.getAttribute('data-ins');
-        var ta = document.getElementById('cmp-body');
-        if (!ta) return;
-        var snippet = '';
-        if (kind === 'h2') snippet = '\n<h2>Subheading title</h2>\n';
-        else if (kind === 'h3') snippet = '\n<h3>Section subheading</h3>\n';
-        else if (kind === 'p') snippet = '\n<p>Write your editorial paragraph here.</p>\n';
-        else if (kind === 'pullquote') snippet = '\n<p class="pullquote">Memorable editorial pullquote</p>\n';
-        else if (kind === 'blockquote') snippet = '\n<blockquote>Notable quotation text.</blockquote>\n';
-        else if (kind === 'link') {
-          var href = await UI.promptModal({ title: t('toolLink'), message: t('promptLinkUrl'), defaultValue: 'https://', required: true });
-          if (!href || !href.trim()) return;
-          snippet = '<a href="' + U.escapeHtml(href.trim()) + '" target="_blank" rel="noopener">link text</a>';
-        }
-        var pos = ta.selectionStart || ta.value.length;
-        ta.value = ta.value.slice(0, pos) + snippet + ta.value.slice(pos);
-        ta.focus();
-        scheduleLiveSeo();
-      });
+    document.getElementById('mode-write-btn').addEventListener('click', function () { toggleEditorPreviewUi('write'); });
+    document.getElementById('mode-preview-btn').addEventListener('click', function () { toggleEditorPreviewUi('preview'); });
+    document.getElementById('mode-html-btn').addEventListener('click', function () {
+      toggleEditorPreviewUi(Admin.editorMode === 'html' ? 'write' : 'html');
     });
+    if (Admin.previewMode) toggleEditorPreviewUi('preview');
 
     function syncImgPreview(inputId, previewId) {
       var inp = document.getElementById(inputId);
@@ -1947,7 +2069,6 @@
         finally { inp.value = ''; }
       });
     }
-    wireImageUpload('cmp-inline-img-file', null, null, true);
     wireImageUpload('cmp-feat-upload', 'cmp-feat-img', 'cmp-feat-preview', false);
     wireImageUpload('cmp-card-upload', 'cmp-card-img', 'cmp-card-preview', false);
 
@@ -2320,7 +2441,7 @@
             ? Admin.uploadedMedia.map(function (m, idx) {
                 var isImg = /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(m.relativeUrl || '');
                 return '<div class="paper-panel" style="margin:0;">' +
-                  (isImg ? '<img src="' + U.escapeHtml(U.resolveMediaUrl(m.relativeUrl)) + '" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:10px;border:1px solid var(--border-hairline);background:#f4f8f5;" />' : '') +
+                  (isImg ? '<img src="' + U.escapeHtml(U.resolveMediaUrl(m.relativeUrl)) + '" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:10px;border:1px solid var(--border-hairline);background:var(--color-primary-tint);" />' : '') +
                   '<div style="font-family:var(--font-mono);font-size:12px;word-break:break-all;margin-bottom:8px;">' + U.escapeHtml(m.relativeUrl) + '</div>' +
                   '<div style="font-size:12px;color:var(--ink-mid);margin-bottom:10px;">' + Math.round((m.sizeBytes || 0) / 1024) + ' KB · ' + U.escapeHtml(m.contentType || '') + '</div>' +
                   '<div style="display:flex;gap:8px;">' +
@@ -2389,7 +2510,7 @@
                 return '<tr>' +
                   '<td><strong>' + U.escapeHtml(u.fullName) + '</strong><div style="font-size:12.5px;color:var(--ink-mid);">' + U.escapeHtml(u.email) + '</div></td>' +
                   '<td>' + (u.roleName || []).map(function (r) {
-                    return '<span class="admin-role-chip" style="margin-right:4px;">' + U.escapeHtml(r) + ' <button type="button" data-rm-role="' + u.id + '" data-role="' + U.escapeHtml(r) + '" style="color:var(--aeon-red);margin-left:3px;">×</button></span>';
+                    return '<span class="admin-role-chip" style="margin-right:4px;">' + U.escapeHtml(r) + ' <button type="button" data-rm-role="' + u.id + '" data-role="' + U.escapeHtml(r) + '" style="color:var(--seo-red);margin-left:3px;">×</button></span>';
                   }).join('') +
                     '<div style="margin-top:6px;display:flex;gap:4px;">' +
                       '<select class="field-select" style="padding:4px 6px;font-size:12px;width:120px;" id="assign-sel-' + u.id + '">' +

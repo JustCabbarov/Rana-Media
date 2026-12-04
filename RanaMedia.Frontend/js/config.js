@@ -529,11 +529,11 @@
   };
 
   Rana.SECTIONS = [
-    { slug: 'philosophy', title: 'Philosophy', color: '#0f5c43', tint: '#bfeadd' },
-    { slug: 'science',    title: 'Science',    color: '#115e59', tint: '#b8ebe6' },
-    { slug: 'psychology', title: 'Psychology', color: '#2d6a4f', tint: '#c6ebd9' },
-    { slug: 'society',    title: 'Society',    color: '#14532d', tint: '#c2ebd0' },
-    { slug: 'culture',    title: 'Culture',    color: '#4a6b22', tint: '#d9ebb8' }
+    { slug: 'philosophy', title: 'Philosophy', color: '#4F8558', tint: '#E3EFE5' },
+    { slug: 'science',    title: 'Science',    color: '#4E8279', tint: '#E2EFEC' },
+    { slug: 'psychology', title: 'Psychology', color: '#5B8C67', tint: '#E6F2E8' },
+    { slug: 'society',    title: 'Society',    color: '#5E9A5A', tint: '#EEF5ED' },
+    { slug: 'culture',    title: 'Culture',    color: '#6D8E52', tint: '#EBF1E3' }
   ];
 
   Rana.utils = {
@@ -557,6 +557,13 @@
     slugify: function (text) {
       return String(text || '')
         .toLowerCase()
+        .replace(/ə/g, 'e')
+        .replace(/ı/g, 'i')
+        .replace(/ğ/g, 'g')
+        .replace(/ş/g, 's')
+        .replace(/ç/g, 'c')
+        .replace(/ö/g, 'o')
+        .replace(/ü/g, 'u')
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-z0-9\s-]/g, '')
@@ -615,7 +622,7 @@
 
     sectionColor: function (slug) {
       var found = Rana.SECTIONS.find(function (s) { return s.slug === (slug || '').toLowerCase(); });
-      return found ? found.color : '#14532d';
+      return found ? found.color : '#5E9A5A';
     },
 
     resolveMediaUrl: function (url) {

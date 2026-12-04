@@ -20,7 +20,7 @@
       ]
     },
     {
-      id: 'sec-sci', slug: 'science', title: 'Science', accentColorHex: '#115e59',
+      id: 'sec-sci', slug: 'science', title: 'Science', accentColorHex: '#4E8279',
       description: 'Essays and documentaries across physics, biology, cosmology, AI, and medicine.',
       topics: [
         { id: 't-bio', slug: 'biology', title: 'Biology' },
@@ -29,7 +29,7 @@
       ]
     },
     {
-      id: 'sec-psy', slug: 'psychology', title: 'Psychology', accentColorHex: '#2d6a4f',
+      id: 'sec-psy', slug: 'psychology', title: 'Psychology', accentColorHex: '#5B8C67',
       description: 'Exploring consciousness, cognition, mood, emotion, and human wellbeing.',
       topics: [
         { id: 't-mood', slug: 'mood-emotion', title: 'Mood and emotion' },
@@ -38,7 +38,7 @@
       ]
     },
     {
-      id: 'sec-soc', slug: 'society', title: 'Society', accentColorHex: '#14532d',
+      id: 'sec-soc', slug: 'society', title: 'Society', accentColorHex: '#5E9A5A',
       description: 'History, politics, anthropology, migration, technology, and social imagination.',
       topics: [
         { id: 't-ant', slug: 'anthropology', title: 'Anthropology' },
@@ -47,7 +47,7 @@
       ]
     },
     {
-      id: 'sec-cul', slug: 'culture', title: 'Culture', accentColorHex: '#4a6b22',
+      id: 'sec-cul', slug: 'culture', title: 'Culture', accentColorHex: '#6D8E52',
       description: 'Essays and films examining art, literature, music, architecture, and travel.',
       topics: [
         { id: 't-art', slug: 'art', title: 'Art' },

@@ -749,7 +749,7 @@
                 (article.audioUrl ? '<audio id="essay-audio-el" src="' + U.escapeHtml(U.resolveMediaUrl(article.audioUrl)) + '"></audio>' : '') +
               '</div>'
             : '') +
-          '<article class="article-prose" id="essay-prose-body">' + U.resolveBodyMediaUrls(article.bodyHtml || '') + '</article>' +
+          '<article class="article-content article-prose" id="essay-prose-body">' + U.resolveBodyMediaUrls(article.bodyHtml || '') + '</article>' +
           '<div class="annotations-drawer hidden" id="annotations-drawer"></div>' +
           '<section class="comments-section" id="essay-comments-root"></section>' +
         '</div>' +
@@ -1052,7 +1052,7 @@
         '<div>' +
           '<h2 class="font-serif" style="margin:0 0 12px;font-size:32px;line-height:1.2;">' + U.escapeHtml(video.title) + '</h2>' +
           '<p style="font-size:19px;line-height:1.5;color:var(--ink-mid);margin:0 0 24px;">' + U.escapeHtml(video.standfirstLong || video.standfirstShort || '') + '</p>' +
-          '<div class="article-prose">' + U.resolveBodyMediaUrls(video.bodyHtml || '') + '</div>' +
+          '<div class="article-content article-prose">' + U.resolveBodyMediaUrls(video.bodyHtml || '') + '</div>' +
           '<section class="comments-section" id="video-comments-root"></section>' +
         '</div>' +
       '</div>' +
@@ -1459,7 +1459,7 @@
       '<div class="editorial-page">' +
         '<h1 class="editorial-page__title">' + U.escapeHtml(page.title) + '</h1>' +
         (page.subtitle ? '<p class="editorial-page__subtitle">' + U.escapeHtml(page.subtitle) + '</p>' : '') +
-        '<div class="article-prose">' + (page.bodyHtml || '') + '</div>' +
+        '<div class="article-content article-prose">' + (page.bodyHtml || '') + '</div>' +
       '</div>';
   }
 

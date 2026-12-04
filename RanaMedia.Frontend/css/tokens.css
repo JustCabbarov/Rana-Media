@@ -1,72 +1,88 @@
 /* ==========================================================================
    Rana Media Design System Tokens
-   Extracted & adapted from Aeon.co editorial typography & section palette
+   Sage Green (#7CB078) Theme & Editorial Typography (Teachers + Serifs)
    ========================================================================== */
 
 :root {
-  /* Editorial Typography */
-  --font-serif: 'Newsreader', 'Georgia', 'Times New Roman', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Editorial Typography (Self-hosted via fonts.css; Inter fallback covers ə/Ə for Teachers) */
+  --font-heading: 'Teachers', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-ui: 'Teachers', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Teachers', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader', 'Lora', 'Georgia', 'Times New Roman', serif;
+  --font-lora: 'Lora', 'Newsreader', 'Georgia', serif;
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Core Brand & Neutral Palette (Green & Forest Shades) */
-  --brand-primary: #14532d;
-  --brand-bright: #1b6e3f;
-  --brand-vivid: #2e8b57;
-  --aeon-red: var(--brand-primary);
-  --aeon-red-bright: var(--brand-bright);
-  --aeon-coral: var(--brand-vivid);
-  --cream-bg: #eef6f0;
+  /* Core Brand & Neutral Palette (#7CB078 Soft Sage Green) */
+  --color-primary: #7CB078;
+  --color-primary-hover: #5E9A5A;
+  --color-primary-active: #4B8247;
+  --color-primary-text: #356332;      /* WCAG AA (>=6.1:1) sage green for small text/links on white & #EEF5ED */
+  --color-primary-on: #182617;        /* High-contrast dark ink on #7CB078 / #5E9A5A fills */
+  --color-primary-tint: #EEF5ED;
+  --color-primary-tint-strong: #DAE8D8;
+  --color-text: #2B2B2B;
+  --color-text-secondary: #6B6B6B;
+
+  /* Compatibility Aliases */
+  --brand-primary: var(--color-primary);
+  --brand-bright: var(--color-primary-hover);
+  --brand-vivid: var(--color-primary);
+  --aeon-red: var(--color-primary);
+  --aeon-red-bright: var(--color-primary-hover);
+  --aeon-coral: var(--color-primary);
+  --cream-bg: var(--color-primary-tint);
   --bg-page: #ffffff;
-  --bg-subtle: #f4f8f5;
-  --bg-footer: #f1f6f2;
+  --bg-subtle: #F6FAF5;
+  --bg-footer: var(--color-primary-tint);
 
-  --ink-black: #0c1f14;
-  --ink-dark: #1f3327;
-  --ink-mid: #4d6657;
-  --ink-light: #768f80;
-  --border-hairline: #dce7df;
-  --border-mid: #bfd3c5;
+  --ink-black: var(--color-text);
+  --ink-dark: #3B3B3B;
+  --ink-mid: var(--color-text-secondary);
+  --ink-light: #767676;
+  --border-hairline: #DDE7DC;
+  --border-mid: #BED1BC;
 
-  /* Section Accent Palette (Shades of Green) */
-  --color-philosophy: #0f5c43;
-  --tint-philosophy: #bfeadd;
-  --color-science: #115e59;
-  --tint-science: #b8ebe6;
-  --color-psychology: #2d6a4f;
-  --tint-psychology: #c6ebd9;
-  --color-society: #14532d;
-  --tint-society: #c2ebd0;
-  --color-culture: #4a6b22;
-  --tint-culture: #d9ebb8;
+  /* Section Accent Palette (Harmonious Sage & Botanical Shades) */
+  --color-philosophy: #4F8558;
+  --tint-philosophy: #E3EFE5;
+  --color-science: #4E8279;
+  --tint-science: #E2EFECE8;
+  --color-psychology: #5B8C67;
+  --tint-psychology: #E6F2E8;
+  --color-society: #5E9A5A;
+  --tint-society: #EEF5ED;
+  --color-culture: #6D8E52;
+  --tint-culture: #EBF1E3;
 
-  /* Dynamic Current Section Accent (default Forest Hunter Green) */
-  --section-color: var(--brand-primary);
-  --section-tint: var(--tint-society);
+  /* Dynamic Current Section Accent (default #7CB078 Sage) */
+  --section-color: var(--color-primary-text);
+  --section-accent: var(--color-primary);
+  --section-tint: var(--color-primary-tint);
 
   /* Yoast-Style SEO Traffic Lights */
   --seo-red: #dc3232;
   --seo-red-bg: #fef2f2;
-  --seo-orange: #ee7c1b;
+  --seo-orange: #d97706;
   --seo-orange-bg: #fff7ed;
-  --seo-green: #7ad03a;
-  --seo-green-bg: #f0fdf4;
-  --seo-good-text: #166534;
+  --seo-green: #5E9A5A;
+  --seo-green-bg: #EEF5ED;
+  --seo-good-text: #2C5629;
 
   /* Layout & Rhythm */
   --max-page: 1440px;
   --max-header: 1350px;
   --max-essay: 1320px;
-  --max-prose: 680px;
+  --max-prose: 700px;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Section Scope Classes */
-.section-philosophy { --section-color: var(--color-philosophy); --section-tint: var(--tint-philosophy); }
-.section-science    { --section-color: var(--color-science);    --section-tint: var(--tint-science); }
-.section-psychology { --section-color: var(--color-psychology); --section-tint: var(--tint-psychology); }
-.section-society    { --section-color: var(--color-society);    --section-tint: var(--tint-society); }
-.section-culture    { --section-color: var(--color-culture);    --section-tint: var(--tint-culture); }
+.section-philosophy { --section-color: #376641; --section-accent: #7CB078; --section-tint: var(--tint-philosophy); }
+.section-science    { --section-color: #35635B; --section-accent: #7CB078; --section-tint: #E2EFECE8; }
+.section-psychology { --section-color: #3B6947; --section-accent: #7CB078; --section-tint: var(--tint-psychology); }
+.section-society    { --section-color: #356332; --section-accent: #7CB078; --section-tint: var(--tint-society); }
+.section-culture    { --section-color: #4A6633; --section-accent: #7CB078; --section-tint: var(--tint-culture); }
 
 /* Reset & Base Defaults */
 *, *::before, *::after {
@@ -85,13 +101,17 @@ body {
   display: flex;
   flex-direction: column;
   background-color: var(--bg-page);
-  color: var(--ink-black);
-  font-family: var(--font-sans);
+  color: var(--color-text);
+  font-family: var(--font-ui);
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
 }
 
 img, svg, video {
@@ -117,7 +137,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--section-color);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
@@ -134,11 +154,12 @@ a {
   border: 0;
 }
 
-.font-serif { font-family: var(--font-serif); }
-.font-sans  { font-family: var(--font-sans); }
-.font-mono  { font-family: var(--font-mono); }
-.flex-1     { flex: 1 1 auto; }
-.hidden     { display: none !important; }
+.font-serif   { font-family: var(--font-serif); }
+.font-sans    { font-family: var(--font-sans); }
+.font-heading { font-family: var(--font-heading); }
+.font-mono    { font-family: var(--font-mono); }
+.flex-1       { flex: 1 1 auto; }
+.hidden       { display: none !important; }
 
 /* Custom Aeon Square Checkbox */
 .aeon-checkbox-label {
@@ -155,7 +176,7 @@ a {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  border: 1px solid var(--ink-black);
+  border: 1px solid var(--color-text);
   background: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -172,8 +193,8 @@ a {
 }
 
 .aeon-checkbox-box:has(input:checked) {
-  background-color: var(--aeon-red);
-  border-color: var(--aeon-red);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary-hover);
 }
 
 .aeon-checkbox-box:has(input:checked)::after {
@@ -182,31 +203,37 @@ a {
   top: -1px;
   width: 9px;
   height: 5px;
-  border-left: 2px solid #ffffff;
-  border-bottom: 2px solid #ffffff;
+  border-left: 2px solid var(--color-primary-on);
+  border-bottom: 2px solid var(--color-primary-on);
   transform: rotate(-46deg);
 }
 
-/* Editorial Buttons */
+/* Editorial Buttons (WCAG AA: dark text on #7CB078 / #5E9A5A) */
 .aeon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 22px;
-  font-family: var(--font-sans);
+  padding: 11px 20px;
+  font-family: var(--font-ui);
   font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  background-color: var(--aeon-red);
-  color: #ffffff;
-  border: 1px solid var(--aeon-red);
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background-color: var(--color-primary);
+  color: var(--color-primary-on);
+  border: 1px solid var(--color-primary-hover);
+  border-radius: 6px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
 }
 
 .aeon-btn:hover:not(:disabled) {
-  background-color: var(--ink-black);
-  border-color: var(--ink-black);
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-active);
+  color: #111A10;
+}
+
+.aeon-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(124, 176, 120, 0.35);
 }
 
 .aeon-btn:disabled {
@@ -215,30 +242,41 @@ a {
 }
 
 .aeon-btn--secondary {
-  background-color: var(--bg-subtle);
-  color: var(--ink-dark);
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary-on);
   border: 1px solid var(--border-mid);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .aeon-btn--secondary:hover:not(:disabled) {
-  background-color: var(--ink-black);
-  border-color: var(--ink-black);
-  color: #ffffff;
+  background-color: var(--color-primary-tint-strong);
+  border-color: var(--color-primary-hover);
+  color: var(--color-primary-on);
 }
 
 .aeon-btn--ghost {
   background: transparent;
-  color: var(--ink-dark);
+  color: var(--color-text);
   border: 1px solid var(--border-mid);
 }
 
 .aeon-btn--ghost:hover:not(:disabled) {
-  border-color: var(--ink-black);
-  background: rgba(0, 0, 0, 0.04);
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-tint);
+}
+
+.aeon-btn--danger {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.aeon-btn--danger:hover:not(:disabled) {
+  background-color: #fee2e2;
+  border-color: #dc2626;
 }
 
 @media print {

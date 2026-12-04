@@ -4,6 +4,18 @@
   "private": true,
   "description": "Rana Media Editorial Magazine & Studio Frontend (HTML5, CSS3, Vanilla JS)",
   "scripts": {
-    "start": "npx serve -l 3000 ."
+    "start": "npx serve -l 3000 .",
+    "build:editor": "esbuild src/editor-entry.js --bundle --minify --format=iife --outfile=js/vendor/tiptap-bundle.js"
+  },
+  "devDependencies": {
+    "@tiptap/core": "^3.35.1",
+    "@tiptap/extension-font-family": "^3.35.1",
+    "@tiptap/extension-link": "^3.35.1",
+    "@tiptap/extension-placeholder": "^3.35.1",
+    "@tiptap/extension-text-style": "^3.35.1",
+    "@tiptap/extension-underline": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "esbuild": "^0.28.2"
   }
 }
