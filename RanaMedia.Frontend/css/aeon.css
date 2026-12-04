@@ -1204,6 +1204,16 @@
 .article-prose[data-font="lora"] { font-family: var(--font-lora); }
 .article-content[data-font="inter"],
 .article-prose[data-font="inter"] { font-family: var(--font-inter); }
+.article-content[data-font="merriweather"],
+.article-prose[data-font="merriweather"] { font-family: var(--font-merriweather); }
+.article-content[data-font="playfair"],
+.article-prose[data-font="playfair"] { font-family: var(--font-playfair); }
+.article-content[data-font="pt-serif"],
+.article-prose[data-font="pt-serif"] { font-family: var(--font-pt-serif); }
+.article-content[data-font="open-sans"],
+.article-prose[data-font="open-sans"] { font-family: var(--font-open-sans); }
+.article-content[data-font="roboto"],
+.article-prose[data-font="roboto"] { font-family: var(--font-roboto); }
 
 .article-content p,
 .article-prose p {

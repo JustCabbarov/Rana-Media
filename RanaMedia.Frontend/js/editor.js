@@ -9,10 +9,15 @@
   var UI = Rana.ui;
 
   var FONT_OPTIONS = [
-    { id: 'newsreader', label: 'Newsreader (Serif)', css: "var(--font-serif)" },
-    { id: 'lora',       label: 'Lora (Serif)',       css: "var(--font-lora)" },
-    { id: 'teachers',   label: 'Teachers (Sans)',    css: "var(--font-heading)" },
-    { id: 'inter',      label: 'Inter (Sans)',       css: "var(--font-inter)" }
+    { id: 'newsreader',   label: 'Newsreader (Serif)',       css: "var(--font-serif)" },
+    { id: 'lora',         label: 'Lora (Serif)',             css: "var(--font-lora)" },
+    { id: 'merriweather', label: 'Merriweather (Serif)',     css: "var(--font-merriweather)" },
+    { id: 'playfair',     label: 'Playfair Display (Serif)', css: "var(--font-playfair)" },
+    { id: 'pt-serif',     label: 'PT Serif (Serif)',         css: "var(--font-pt-serif)" },
+    { id: 'teachers',     label: 'Teachers (Sans)',          css: "var(--font-heading)" },
+    { id: 'inter',        label: 'Inter (Sans)',             css: "var(--font-inter)" },
+    { id: 'open-sans',    label: 'Open Sans (Sans)',         css: "var(--font-open-sans)" },
+    { id: 'roboto',       label: 'Roboto (Sans)',            css: "var(--font-roboto)" }
   ];
 
   function unwrapArticleFont(html) {
