@@ -16,10 +16,24 @@ public class LocalFileStorageService : IMediaStorageService
 
     private static readonly Dictionary<MediaFolder, HashSet<string>> AllowedExtensions = new()
     {
-        [MediaFolder.Images] = new(StringComparer.OrdinalIgnoreCase) { ".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg" },
-        [MediaFolder.Avatars] = new(StringComparer.OrdinalIgnoreCase) { ".jpg", ".jpeg", ".png", ".webp" },
-        [MediaFolder.Videos] = new(StringComparer.OrdinalIgnoreCase) { ".mp4", ".webm" },
-        [MediaFolder.Audio] = new(StringComparer.OrdinalIgnoreCase) { ".mp3", ".m4a", ".wav", ".ogg" }
+        [MediaFolder.Images] = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ".jpg", ".jpeg", ".jfif", ".pjpeg", ".pjp", ".png", ".apng", ".webp", ".gif", ".svg",
+            ".avif", ".heic", ".heif", ".bmp", ".dib", ".tif", ".tiff", ".ico", ".cur",
+            ".raw", ".cr2", ".nef", ".arw", ".dng"
+        },
+        [MediaFolder.Avatars] = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ".jpg", ".jpeg", ".jfif", ".pjpeg", ".pjp", ".png", ".apng", ".webp", ".gif", ".svg",
+            ".avif", ".heic", ".heif", ".bmp", ".dib", ".tif", ".tiff", ".ico"
+        },
+        [MediaFolder.Videos] = new(StringComparer.OrdinalIgnoreCase) { ".mp4", ".webm", ".mov", ".m4v" },
+        [MediaFolder.Audio] = new(StringComparer.OrdinalIgnoreCase) { ".mp3", ".m4a", ".wav", ".ogg", ".aac", ".flac" }
+    };
+
+    private static readonly HashSet<string> BlockedExtensions = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ".exe", ".dll", ".bat", ".cmd", ".ps1", ".sh", ".msi", ".vbs", ".js", ".mjs", ".cjs", ".php", ".asp", ".aspx", ".jsp"
     };
 
     public LocalFileStorageService(IOptions<MediaStorageSettings> settings, IWebHostEnvironment env)
@@ -34,8 +48,36 @@ public class LocalFileStorageService : IMediaStorageService
             throw new BusinessRuleException("Yüklənəcək fayl boşdur.", "EMPTY_FILE");
 
         var ext = Path.GetExtension(file.FileName);
-        if (string.IsNullOrWhiteSpace(ext) || !AllowedExtensions[folder].Contains(ext))
+        var isImageFolder = folder == MediaFolder.Images || folder == MediaFolder.Avatars;
+        if (string.IsNullOrWhiteSpace(ext) && isImageFolder &&
+            !string.IsNullOrWhiteSpace(file.ContentType) &&
+            file.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase))
+        {
+            var sub = file.ContentType.Substring("image/".Length).Split(';')[0].Trim().ToLowerInvariant();
+            ext = sub switch
+            {
+                "jpeg" => ".jpg",
+                "svg+xml" => ".svg",
+                "x-icon" or "vnd.microsoft.icon" => ".ico",
+                _ => "." + sub.Replace("x-", "")
+            };
+        }
+
+        if (string.IsNullOrWhiteSpace(ext) || BlockedExtensions.Contains(ext))
             throw new BusinessRuleException($"Bu fayl formatına icazə verilmir: {ext}", "UNSUPPORTED_MEDIA_TYPE");
+
+        var isImageMime = !string.IsNullOrWhiteSpace(file.ContentType) &&
+                          file.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase);
+
+        if (isImageFolder)
+        {
+            if (!AllowedExtensions[folder].Contains(ext) && !isImageMime)
+                throw new BusinessRuleException($"Bu şəkil formatına icazə verilmir: {ext}", "UNSUPPORTED_MEDIA_TYPE");
+        }
+        else if (!AllowedExtensions[folder].Contains(ext))
+        {
+            throw new BusinessRuleException($"Bu fayl formatına icazə verilmir: {ext}", "UNSUPPORTED_MEDIA_TYPE");
+        }
 
         long maxMb = folder switch
         {
