@@ -8,8 +8,17 @@
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
-  src: url('../fonts/teachers-latin-ext.woff2?v=20261204c') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url('../fonts/teachers-latin-ext.woff2?v=20261210b') format('woff2');
+  unicode-range: U+0100-018E, U+0190-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Teachers';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  size-adjust: 93.5%;
+  src: url('../fonts/inter-latin-ext.woff2?v=20261210b') format('woff2');
+  unicode-range: U+018F;
 }
 @font-face {
   font-family: 'Teachers';
@@ -24,8 +33,17 @@
   font-style: italic;
   font-weight: 400 800;
   font-display: swap;
-  src: url('../fonts/teachers-italic-latin-ext.woff2?v=20261204c') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url('../fonts/teachers-italic-latin-ext.woff2?v=20261210b') format('woff2');
+  unicode-range: U+0100-018E, U+0190-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Teachers';
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  size-adjust: 93.5%;
+  src: url('../fonts/inter-latin-ext.woff2?v=20261210b') format('woff2');
+  unicode-range: U+018F;
 }
 @font-face {
   font-family: 'Teachers';
@@ -58,8 +76,17 @@
   font-style: italic;
   font-weight: 400 700;
   font-display: swap;
-  src: url('../fonts/newsreader-italic-latin-ext.woff2?v=20261204c') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url('../fonts/newsreader-italic-latin-ext.woff2?v=20261210b') format('woff2');
+  unicode-range: U+0100-018E, U+0190-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 99%;
+  src: url('../fonts/lora-italic-latin-ext.woff2?v=20261210b') format('woff2');
+  unicode-range: U+018F;
 }
 @font-face {
   font-family: 'Newsreader';

@@ -1197,23 +1197,38 @@
 }
 
 .article-content[data-font="teachers"],
-.article-prose[data-font="teachers"] { font-family: var(--font-heading); }
+.article-prose[data-font="teachers"],
+.article-font-scope[data-font="teachers"] { font-family: var(--font-heading); }
 .article-content[data-font="newsreader"],
-.article-prose[data-font="newsreader"] { font-family: var(--font-serif); }
+.article-prose[data-font="newsreader"],
+.article-font-scope[data-font="newsreader"] { font-family: var(--font-serif); }
 .article-content[data-font="lora"],
-.article-prose[data-font="lora"] { font-family: var(--font-lora); }
+.article-prose[data-font="lora"],
+.article-font-scope[data-font="lora"] { font-family: var(--font-lora); }
 .article-content[data-font="inter"],
-.article-prose[data-font="inter"] { font-family: var(--font-inter); }
+.article-prose[data-font="inter"],
+.article-font-scope[data-font="inter"] { font-family: var(--font-inter); }
 .article-content[data-font="merriweather"],
-.article-prose[data-font="merriweather"] { font-family: var(--font-merriweather); }
+.article-prose[data-font="merriweather"],
+.article-font-scope[data-font="merriweather"] { font-family: var(--font-merriweather); }
 .article-content[data-font="playfair"],
-.article-prose[data-font="playfair"] { font-family: var(--font-playfair); }
+.article-prose[data-font="playfair"],
+.article-font-scope[data-font="playfair"] { font-family: var(--font-playfair); }
 .article-content[data-font="pt-serif"],
-.article-prose[data-font="pt-serif"] { font-family: var(--font-pt-serif); }
+.article-prose[data-font="pt-serif"],
+.article-font-scope[data-font="pt-serif"] { font-family: var(--font-pt-serif); }
 .article-content[data-font="open-sans"],
-.article-prose[data-font="open-sans"] { font-family: var(--font-open-sans); }
+.article-prose[data-font="open-sans"],
+.article-font-scope[data-font="open-sans"] { font-family: var(--font-open-sans); }
 .article-content[data-font="roboto"],
-.article-prose[data-font="roboto"] { font-family: var(--font-roboto); }
+.article-prose[data-font="roboto"],
+.article-font-scope[data-font="roboto"] { font-family: var(--font-roboto); }
+
+.article-content span[style*="Arial"],
+.article-prose span[style*="Arial"],
+.article-font-scope span[style*="Arial"] {
+  font-family: inherit !important;
+}
 
 .article-content p,
 .article-prose p {
