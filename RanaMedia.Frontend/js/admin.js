@@ -289,8 +289,6 @@
       folderAudio: 'Audio',
       folderAvatars: 'Avatarlar',
       btnUploadFile: 'Fayl Yüklə',
-      heroImgQualityGood: '✓ Hero üçün ideal keyfiyyət ({w}×{h}px)',
-      heroImgQualityWarn: '⚠ Şəkil Hero üçün kiçikdir ({w}×{h}px) — bulanıq görünməməsi üçün min. 1400px enində orijinal şəkil tövsiyə olunur',
       btnCopyUrl: 'URL Kopyala',
       noMediaSession: 'Bu sessiyada yüklənmiş fayl yoxdur. Yeni fayl seçib yükləyin.',
       toastFileUploaded: 'Fayl yükləndi: ',
@@ -566,8 +564,6 @@
       toastContribAdded: 'Contributor added!',
       confirmDelContrib: 'Are you sure you want to delete this contributor?',
       toastContribDeleted: 'Contributor deleted.',
-      heroImgQualityGood: '✓ Ideal Hero resolution ({w}×{h}px)',
-      heroImgQualityWarn: '⚠ Small for Hero ({w}×{h}px) — at least 1400px width recommended to avoid blur',
       loadingComments: 'Loading comments…',
       modHeading: 'Comment Moderation ({n})',
       modAll: 'All',
@@ -1858,7 +1854,7 @@
               '</div>' +
               '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblMetaDesc')) + '</label><textarea id="cmp-meta-desc" class="field-textarea" style="min-height:68px;">' + U.escapeHtml(c.metaDescription || '') + '</textarea></div>' +
               '<div class="form-grid form-grid--2">' +
-                '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblHeroImgUrl')) + '</label><div style="display:flex;gap:6px;"><input type="text" id="cmp-feat-img" class="field-input" value="' + U.escapeHtml(c.featuredImageUrl || '') + '" /><label class="aeon-btn aeon-btn--secondary" style="cursor:pointer;white-space:nowrap;">' + U.escapeHtml(t('btnUpload')) + '<input type="file" id="cmp-feat-upload" accept="image/*" class="hidden" /></label></div><img id="cmp-feat-preview" src="' + U.escapeHtml(c.featuredImageUrl ? U.resolveMediaUrl(c.featuredImageUrl) : '') + '" alt="" style="margin-top:8px;max-height:110px;width:auto;border:1px solid var(--border-hairline);' + (c.featuredImageUrl ? '' : 'display:none;') + '" /><div id="cmp-feat-dim-hint" style="margin-top:6px;font-family:var(--font-mono);font-size:11.5px;line-height:1.4;"></div></div>' +
+                '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblHeroImgUrl')) + '</label><div style="display:flex;gap:6px;"><input type="text" id="cmp-feat-img" class="field-input" value="' + U.escapeHtml(c.featuredImageUrl || '') + '" /><label class="aeon-btn aeon-btn--secondary" style="cursor:pointer;white-space:nowrap;">' + U.escapeHtml(t('btnUpload')) + '<input type="file" id="cmp-feat-upload" accept="image/*" class="hidden" /></label></div><img id="cmp-feat-preview" src="' + U.escapeHtml(c.featuredImageUrl ? U.resolveMediaUrl(c.featuredImageUrl) : '') + '" alt="" style="margin-top:8px;max-height:110px;width:auto;border:1px solid var(--border-hairline);' + (c.featuredImageUrl ? '' : 'display:none;') + '" /></div>' +
                 '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('lblHeroImgAlt')) + '</label><input type="text" id="cmp-feat-alt" class="field-input" value="' + U.escapeHtml(c.featuredImageAlt || '') + '" /></div>' +
               '</div>' +
               '<div class="form-grid form-grid--2">' +
@@ -2029,52 +2025,18 @@
     });
     if (Admin.previewMode) toggleEditorPreviewUi('preview');
 
-    function checkHeroImgDimensions(imgEl) {
-      var hint = document.getElementById('cmp-feat-dim-hint');
-      if (!hint || !imgEl) return;
-      var w = imgEl.naturalWidth || 0;
-      var h = imgEl.naturalHeight || 0;
-      if (!w || !h) {
-        hint.textContent = '';
-        return;
-      }
-      if (w >= 1400) {
-        hint.style.color = 'var(--seo-good-text)';
-        hint.textContent = t('heroImgQualityGood', { w: w, h: h });
-      } else {
-        hint.style.color = 'var(--seo-orange)';
-        hint.textContent = t('heroImgQualityWarn', { w: w, h: h });
-      }
-    }
-
     function syncImgPreview(inputId, previewId) {
       var inp = document.getElementById(inputId);
       var img = document.getElementById(previewId);
       if (!inp || !img) return;
       var val = inp.value.trim();
       if (val) {
-        if (previewId === 'cmp-feat-preview') {
-          img.onload = function () { checkHeroImgDimensions(img); };
-        }
         img.src = U.resolveMediaUrl(val);
         img.style.display = 'block';
-        if (previewId === 'cmp-feat-preview' && img.complete && img.naturalWidth > 0) {
-          checkHeroImgDimensions(img);
-        }
       } else {
         img.removeAttribute('src');
         img.style.display = 'none';
-        if (previewId === 'cmp-feat-preview') {
-          var hint = document.getElementById('cmp-feat-dim-hint');
-          if (hint) hint.textContent = '';
-        }
       }
-    }
-
-    var initFeatImg = document.getElementById('cmp-feat-preview');
-    if (initFeatImg && c.featuredImageUrl) {
-      initFeatImg.onload = function () { checkHeroImgDimensions(initFeatImg); };
-      if (initFeatImg.complete && initFeatImg.naturalWidth > 0) checkHeroImgDimensions(initFeatImg);
     }
 
     ['cmp-feat-img', 'cmp-card-img'].forEach(function (id) {
