@@ -234,29 +234,11 @@
     }
     root.innerHTML =
       '<div class="offline-banner">' +
-        '<span>' + U.escapeHtml(Rana.t('offlineNotice', { api: Rana.config.API_BASE })) + '</span>' +
+        '<span>' + U.escapeHtml(Rana.t('offlineNotice')) + '</span>' +
         '<span style="display:flex;gap:14px;">' +
-          '<button type="button" id="change-api-btn">' + U.escapeHtml(Rana.t('changeApiUrl')) + '</button>' +
           '<button type="button" id="retry-api-btn">' + U.escapeHtml(Rana.t('retryConnect')) + '</button>' +
-          '<a href="admin/index.html">' + U.escapeHtml(Rana.t('adminStudio')) + '</a>' +
         '</span>' +
       '</div>';
-    var changeApiBtn = document.getElementById('change-api-btn');
-    if (changeApiBtn) {
-      changeApiBtn.addEventListener('click', async function () {
-        var next = await promptModal({
-          title: Rana.t('promptApiTitle'),
-          message: Rana.t('promptApiMsg'),
-          defaultValue: Rana.config.API_BASE,
-          required: true
-        });
-        if (next && next.trim()) {
-          Rana.config.setApiBase(next);
-          Rana.state.offlineMode = false;
-          if (Rana.router && Rana.router.resolve) Rana.router.resolve();
-        }
-      });
-    }
     var retryBtn = document.getElementById('retry-api-btn');
     if (retryBtn) {
       retryBtn.addEventListener('click', function () {

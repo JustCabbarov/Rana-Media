@@ -28,9 +28,6 @@
       enterStudio: 'Redaksiya Studiyasına Daxil Ol',
       backToMag: '← İctimai Jurnala Qayıt',
       signOut: 'Çıxış',
-      fillAdmin: 'Standart admini doldur',
-      changeApi: 'API Dəyiş',
-      promptApiUrl: 'Backend API əsas ünvanını daxil edin:',
       loginFailed: 'Giriş alınmadı.',
       brandSub: 'Redaksiya İdarə Paneli',
       navOverview: 'Ümumi Baxış',
@@ -348,9 +345,6 @@
       enterStudio: 'Enter Editorial Studio',
       backToMag: '← Back to Public Magazine',
       signOut: 'Sign Out',
-      fillAdmin: 'Fill default admin',
-      changeApi: 'Change API',
-      promptApiUrl: 'Backend API Base URL:',
       loginFailed: 'Sign in failed.',
       brandSub: 'Editorial Admin Studio',
       navOverview: 'Overview',
@@ -898,47 +892,20 @@
             ? '<div style="padding:12px 14px;background:var(--seo-red-bg);border:1px solid #fecaca;color:#991b1b;font-size:13.5px;margin-bottom:18px;">' + U.escapeHtml(t('authNoRole')) + '</div>'
             : '') +
           '<form id="admin-login-form" class="form-grid">' +
-            '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('emailLabel')) + '</label><input type="email" name="email" id="admin-email-in" required class="field-input" placeholder="admin@ranamedia.co" /></div>' +
-            '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('passwordLabel')) + '</label><input type="password" name="password" id="admin-pass-in" required class="field-input" placeholder="••••••••" /></div>' +
+            '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('emailLabel')) + '</label><input type="email" name="email" id="admin-email-in" required autocomplete="username" class="field-input" placeholder="email@example.com" /></div>' +
+            '<div class="field-group"><label class="field-label">' + U.escapeHtml(t('passwordLabel')) + '</label><input type="password" name="password" id="admin-pass-in" required autocomplete="current-password" class="field-input" placeholder="••••••••" /></div>' +
             '<div id="admin-login-err" style="color:var(--seo-red);font-size:13.5px;"></div>' +
             '<button type="submit" class="aeon-btn" style="width:100%;">' + U.escapeHtml(t('enterStudio')) + '</button>' +
           '</form>' +
           '<div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:11.5px;gap:8px;flex-wrap:wrap;">' +
             '<a href="../index.html" style="text-decoration:underline;">' + U.escapeHtml(t('backToMag')) + '</a>' +
-            (hasUserButNoRole ? '<button type="button" id="admin-switch-acct" style="text-decoration:underline;color:var(--seo-red);">' + U.escapeHtml(t('signOut')) + '</button>' : '<button type="button" id="fill-seed-hint" style="text-decoration:underline;color:var(--ink-mid);">' + U.escapeHtml(t('fillAdmin')) + '</button>') +
-          '</div>' +
-          '<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:11px;color:var(--ink-mid);">' +
-            '<span>API: ' + U.escapeHtml(Rana.config.API_BASE) + '</span>' +
-            '<button type="button" id="admin-change-api" style="text-decoration:underline;color:var(--brand-primary);">' + U.escapeHtml(t('changeApi')) + '</button>' +
+            (hasUserButNoRole ? '<button type="button" id="admin-switch-acct" style="text-decoration:underline;color:var(--seo-red);">' + U.escapeHtml(t('signOut')) + '</button>' : '') +
           '</div>' +
         '</div>' +
       '</div>';
 
     bindLangSwitchers(root);
 
-    var changeApiBtn = document.getElementById('admin-change-api');
-    if (changeApiBtn) {
-      changeApiBtn.addEventListener('click', async function () {
-        var next = await UI.promptModal({
-          title: t('changeApi'),
-          message: t('promptApiUrl'),
-          defaultValue: Rana.config.API_BASE,
-          required: true
-        });
-        if (next && next.trim()) {
-          Rana.config.setApiBase(next);
-          boot();
-        }
-      });
-    }
-
-    var fillBtn = document.getElementById('fill-seed-hint');
-    if (fillBtn) {
-      fillBtn.addEventListener('click', function () {
-        document.getElementById('admin-email-in').value = 'admin@ranamedia.co';
-        document.getElementById('admin-pass-in').value = 'Admin123!';
-      });
-    }
     var sw = document.getElementById('admin-switch-acct');
     if (sw) sw.addEventListener('click', Rana.auth.logout);
 

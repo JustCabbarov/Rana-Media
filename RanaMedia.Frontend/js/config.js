@@ -7,36 +7,16 @@
   var Rana = (global.Rana = global.Rana || {});
 
   var isHttp = global.location && /^https?:/.test(global.location.protocol);
-  var queryApi = null;
-  try {
-    var sp = new URLSearchParams((global.location && global.location.search) || '');
-    var q = sp.get('api');
-    if (q && /^https?:\/\//i.test(q.trim())) {
-      queryApi = q.trim().replace(/\/+$/, '');
-      global.localStorage.setItem('rana_api_base', queryApi);
-    }
-  } catch (_) {}
+  try { global.localStorage.removeItem('rana_api_base'); } catch (_) {}
 
-  var storedBase = null;
-  try {
-    storedBase = global.localStorage.getItem('rana_api_base');
-  } catch (_) {}
-
-  var defaultApi = (global.RANA_API_BASE || queryApi || storedBase || 'http://localhost:5000').replace(/\/+$/, '');
+  var defaultApi = (global.RANA_API_BASE || 'http://localhost:5000').replace(/\/+$/, '');
 
   Rana.config = {
     API_BASE: defaultApi,
     SITE_NAME: 'Rana Media',
     DOMAIN: 'ranamedia.co',
     isFileProtocol: !isHttp,
-    isAdminPath: !!(global.location && /\/admin(\/|$)/i.test(global.location.pathname)),
-    setApiBase: function (url) {
-      var clean = String(url || '').trim().replace(/\/+$/, '');
-      if (!clean) return Rana.config.API_BASE;
-      Rana.config.API_BASE = clean;
-      try { global.localStorage.setItem('rana_api_base', clean); } catch (_) {}
-      return clean;
-    }
+    isAdminPath: !!(global.location && /\/admin(\/|$)/i.test(global.location.pathname))
   };
 
   var SITE_LANG_KEY = 'rana_site_lang';
@@ -67,12 +47,9 @@
       searchPh: 'Esse, video və müəllif axtar…',
       searchOverlayPh: 'Esselər, videolar, ideyalar axtar…',
       searchOverlayHint: 'Başlıq, anons, tam mətn, mövzu və müəlliflər üzrə axtarmaq üçün Enter basın.',
-      offlineNotice: 'Önizləmə Rejimi — Backend API ({api}) cavab vermir. Nümunə məqalələrlə göstərilir.',
-      changeApiUrl: 'API URL dəyiş',
+      offlineNotice: 'Bağlantı xətası — Server hazırda cavab vermir.',
       retryConnect: 'Yenidən qoşul',
       adminStudio: 'Admin Studiya',
-      promptApiTitle: 'Backend API',
-      promptApiMsg: 'Backend API ünvanını daxil edin:',
       secPhilosophy: 'Fəlsəfə',
       secScience: 'Elm',
       secPsychology: 'Psixologiya',
@@ -292,12 +269,9 @@
       searchPh: 'Search essays, videos, authors…',
       searchOverlayPh: 'Search essays, videos, ideas…',
       searchOverlayHint: 'Press Enter to search across titles, standfirsts, full text, topics and contributors.',
-      offlineNotice: 'Editorial Preview Mode — Backend API ({api}) unreachable. Showing sample articles.',
-      changeApiUrl: 'Change API URL',
+      offlineNotice: 'Connection issue — Server is currently unreachable.',
       retryConnect: 'Reconnect',
       adminStudio: 'Admin Studio',
-      promptApiTitle: 'Backend API',
-      promptApiMsg: 'Enter Backend API Base URL:',
       secPhilosophy: 'Philosophy',
       secScience: 'Science',
       secPsychology: 'Psychology',
